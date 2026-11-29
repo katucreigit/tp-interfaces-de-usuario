@@ -340,7 +340,7 @@ function iniciarBlocka(imagenesCargadas) {
         };
     }
 
-    function mostrarSeleccion() {
+   function mostrarSeleccion() {
         clearTimeout(animacion);
         clearInterval(temporizador);
 
@@ -348,11 +348,12 @@ function iniciarBlocka(imagenesCargadas) {
         animacion = null;
         juegoTerminado = true;
         canvas.onclick = null;
+        canvas.oncontextmenu = event => event.preventDefault();
 
         const imagenesDisponibles = [];
-
         for (let i = 0; i < imagenesCargadas.length; i++) {
-            if (i !== imagenAnterior && imagenesCargadas[i].complete && imagenesCargadas[i].naturalWidth > 0) {
+            const img = imagenesCargadas[i];
+            if (i !== imagenAnterior && img && img.complete && img.naturalWidth > 0) {
                 imagenesDisponibles.push(i);
             }
         }
@@ -362,50 +363,32 @@ function iniciarBlocka(imagenesCargadas) {
             ctx.fillStyle = "#FFFFFF";
             ctx.textAlign = "center";
             ctx.font = "22px 'Asap Condensed'";
-            ctx.fillText("No se pudieron cargar las imágenes.",canvas.width / 2,canvas.height / 2);
+            ctx.fillText("No se pudieron cargar las imágenes.", canvas.width / 2, canvas.height / 2);
             return;
         }
 
         const imagenFinal = imagenesDisponibles[Math.floor(Math.random() * imagenesDisponibles.length)];
+        let indiceActual = 0;
+        let giros = 0;
+        const totalGiros = 10;
 
-        let posicion = 0;
-        let pasos = 0;
-        let velocidad = 100;
-        const totalPasos = imagenesCargadas.length * 2;
-
-        function dibujarSeleccion(zoom = 1, brillo = 0) {
+        function dibujarCuadro(indice, fijada = false) {
             dibujarFondo();
+            dibujarEncabezado(
+                fijada ? "¡IMAGEN SELECCIONADA!" : "ELIGIENDO IMAGEN",
+                fijada ? "Preparando el desafío..." : "Buscando imagen..."
+            );
 
-            dibujarEncabezado(brillo > 0 ? "¡IMAGEN SELECCIONADA!" : "ELIGIENDO IMAGEN", brillo > 0 ? "Preparando el desafío..." : "Buscando tu próximo desafío...");
-
-            const imagen = imagenesCargadas[posicion];
-            const ancho = 360 * zoom;
-            const alto = 250 * zoom;
+            const imagen = imagenesCargadas[indice];
+            const ancho = 360;
+            const alto = 250;
             const x = (canvas.width - ancho) / 2;
-            const y = 260 - alto / 2;
+            const y = 135;
 
-            if (brillo > 0) {
-                ctx.save();
-                ctx.shadowColor = "#39FF78";
-                ctx.shadowBlur = 18 + brillo * 25;
-                ctx.strokeStyle = `rgba(57, 255, 120, ${brillo})`;
-                ctx.lineWidth = 3 + brillo * 3;
-                ctx.beginPath();
-                ctx.roundRect(x - 10, y - 10, ancho + 20, alto + 20, 16);
-                ctx.stroke();
-                ctx.restore();
-            }
-
-            dibujarTarjeta(x - 10, y - 10, ancho + 20, alto + 20, true);
+            dibujarTarjeta(x - 10, y - 10, ancho + 20, alto + 20, fijada);
 
             if (imagen && imagen.complete && imagen.naturalWidth > 0) {
                 ctx.save();
-
-                if (brillo > 0) {
-                    ctx.shadowColor = "#39FF78";
-                    ctx.shadowBlur = 12 + brillo * 24;
-                }
-
                 ctx.beginPath();
                 ctx.roundRect(x, y, ancho, alto, 12);
                 ctx.clip();
@@ -414,65 +397,33 @@ function iniciarBlocka(imagenesCargadas) {
             }
 
             ctx.textAlign = "center";
-            ctx.fillStyle = brillo > 0 ? "#FFFFFF" : "#39FF78";
+            ctx.fillStyle = fijada ? "#FFFFFF" : "#39FF78";
             ctx.font = "bold 16px Orbitron";
-            ctx.fillText(brillo > 0 ? "✓ IMAGEN " + (posicion + 1) : "IMAGEN " + (posicion + 1), canvas.width / 2, 425);
+            ctx.fillText((fijada ? "✓ IMAGEN " : "IMAGEN ") + (indice + 1), canvas.width / 2, 425);
         }
 
-        dibujarSeleccion();
+        function pasoAnimacion() {
+            giros++;
 
-        function avanzarAnimacion() {
-            posicion = (posicion + 1) % imagenesCargadas.length;
-            pasos++;
-
-            if (pasos >= totalPasos) {
-                posicion = imagenFinal;
+            if (giros >= totalGiros) {
                 imagenSeleccionada = imagenFinal;
                 imagenAnterior = imagenFinal;
-                animacion = null;
+                dibujarCuadro(imagenFinal, true);
 
-                let cuadro = 0;
-                const totalCuadros = 8;
-
-                function confirmarSeleccion() {
-                    cuadro++;
-
-                    const progreso = cuadro / totalCuadros;
-                    const zoom = 1 + Math.sin(progreso * Math.PI) * 0.045;
-                    const brillo = Math.sin(progreso * Math.PI);
-
-                    dibujarSeleccion(zoom, brillo);
-
-                    if (cuadro < totalCuadros) {
-                        animacion = setTimeout(confirmarSeleccion, 45);
-                    } else {
-                        animacion = null;
-                        posicion = imagenFinal;
-                        dibujarSeleccion(1, 0.25);
-
-                        setTimeout(() => {
-                            piezas = [];
-                            mostrarSeleccionCantidad();
-                        }, 650);
-                    }
-                }
-
-                confirmarSeleccion();
+                animacion = setTimeout(() => {
+                    piezas = [];
+                    mostrarSeleccionCantidad();
+                }, 700);
                 return;
             }
 
-            dibujarSeleccion();
+            indiceActual = (indiceActual + 1) % imagenesCargadas.length;
+            dibujarCuadro(indiceActual, false);
 
-            if (pasos > totalPasos - 5) {
-                velocidad += 90;
-            }
-
-            animacion = setTimeout(avanzarAnimacion, velocidad);
+            animacion = setTimeout(pasoAnimacion, 80 + giros * 15);
         }
 
-        animacion = setTimeout(avanzarAnimacion, velocidad);
-
-        canvas.oncontextmenu = event => event.preventDefault();
+        pasoAnimacion();
     }
 
     function mostrarSeleccionNivel() {
