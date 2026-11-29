@@ -413,22 +413,18 @@ function mostrarSeleccion() {
             const barraY = 395;
 
             dibujarRectanguloRedondeado(barraX, barraY, barraAncho, barraAlto, 7, "#111B14");
-            dibujarRectanguloRedondeado(
-                barraX,
-                barraY,
-                Math.max(14, barraAncho * progreso),
-                barraAlto,
-                7,
-                "#39FF78"
-            );
+            dibujarRectanguloRedondeado(barraX, barraY, Math.max(14, barraAncho * progreso), barraAlto, 7, "#39FF78");
+            
+            ctx.strokeStyle = "#000000";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.roundRect(barraX, barraY, barraAncho, barraAlto, 7);
+            ctx.stroke();
 
             ctx.textAlign = "center";
             ctx.fillStyle = elegida ? "#72FFA0" : "#E6F3E9";
             ctx.font = "bold 15px Orbitron";
-            ctx.fillText("CARGANDO... " + Math.round(progreso * 100) + "%",
-                canvas.width / 2,
-                435
-            );
+            ctx.fillText("CARGANDO... ", canvas.width / 2, 435);
         }
 
         function avanzar() {
@@ -549,7 +545,7 @@ function mostrarSeleccion() {
         const botonAncho = 200;
         const botonAlto = 60;
 
-        dibujarBoton("COMENZAR", botonX, botonY, botonAncho, botonAlto, true, 18, "\uf04b");
+		dibujarBoton("COMENZAR", botonX, botonY, botonAncho, botonAlto, true, 18, "\uf04b", "#000000");
 
         canvas.onclick = event => {
             const { x, y } = obtenerCoordenadas(event);
