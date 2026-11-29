@@ -368,15 +368,12 @@ function iniciarBlocka(imagenesCargadas) {
         }
 
         const imagenFinal = imagenesDisponibles[Math.floor(Math.random() * imagenesDisponibles.length)];
-        const totalPasos = 6;
+        const totalPasos = 10;
         let paso = 0;
 
         function dibujarEstado(indice, progreso, elegida = false) {
             dibujarFondo();
-            dibujarEncabezado(
-                elegida ? "¡IMAGEN ELEGIDA!" : "ELIGIENDO IMAGEN",
-                elegida ? "Todo listo para armar el puzzle" : "Seleccionando una imagen al azar..."
-            );
+            dibujarEncabezado(elegida ? "¡IMAGEN ELEGIDA!" : "ELIGIENDO IMAGEN");
 
             const ancho = 360;
             const alto = 230;
@@ -402,23 +399,12 @@ function iniciarBlocka(imagenesCargadas) {
             const barraY = 395;
 
             dibujarRectanguloRedondeado(barraX, barraY, barraAncho, barraAlto, 7, "#111B14");
-            dibujarRectanguloRedondeado(
-                barraX,
-                barraY,
-                Math.max(14, barraAncho * progreso),
-                barraAlto,
-                7,
-                "#39FF78"
-            );
+            dibujarRectanguloRedondeado(barraX,barraY,Math.max(14, barraAncho * progreso),barraAlto,7,"#39FF78");
 
             ctx.textAlign = "center";
             ctx.fillStyle = "#E6F3E9";
             ctx.font = "bold 15px Orbitron";
-            ctx.fillText(
-                elegida ? "✓ IMAGEN " + (indice + 1) : "CARGANDO AZAR... " + Math.round(progreso * 100) + "%",
-                canvas.width / 2,
-                435
-            );
+            ctx.fillText(elegida ? "CARGANDO... " + Math.round(progreso * 100) + "%", canvas.width / 2, 435);
         }
 
         function avanzar() {
@@ -427,7 +413,7 @@ function iniciarBlocka(imagenesCargadas) {
             if (paso < totalPasos) {
                 const aleatoria = imagenesDisponibles[Math.floor(Math.random() * imagenesDisponibles.length)];
                 dibujarEstado(aleatoria, paso / totalPasos, false);
-                animacion = setTimeout(avanzar, 140);
+                animacion = setTimeout(avanzar, 200);
                 return;
             }
 
