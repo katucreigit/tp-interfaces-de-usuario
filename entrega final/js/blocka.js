@@ -340,7 +340,7 @@ function iniciarBlocka(imagenesCargadas) {
         };
     }
 
-   function mostrarSeleccion() {
+function mostrarSeleccion() {
         clearTimeout(animacion);
         clearInterval(temporizador);
 
@@ -368,17 +368,32 @@ function iniciarBlocka(imagenesCargadas) {
         }
 
         const imagenFinal = imagenesDisponibles[Math.floor(Math.random() * imagenesDisponibles.length)];
-        const totalPasos = 10;
+        const totalPasos = 14;
+        const delayMs = 230;
         let paso = 0;
+        let indiceActual = 0;
 
         function dibujarEstado(indice, progreso, elegida = false) {
             dibujarFondo();
             dibujarEncabezado(elegida ? "¡IMAGEN ELEGIDA!" : "ELIGIENDO IMAGEN");
 
-            const ancho = 360;
-            const alto = 230;
+            const escala = elegida ? 1.05 : 1;
+            const ancho = 360 * escala;
+            const alto = 230 * escala;
             const x = (canvas.width - ancho) / 2;
-            const y = 125;
+            const y = 240 - alto / 2;
+
+            if (elegida) {
+                ctx.save();
+                ctx.shadowColor = "#39FF78";
+                ctx.shadowBlur = 26;
+                ctx.strokeStyle = "#72FFA0";
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.roundRect(x - 12, y - 12, ancho + 24, alto + 24, 18);
+                ctx.stroke();
+                ctx.restore();
+            }
 
             dibujarTarjeta(x - 10, y - 10, ancho + 20, alto + 20, elegida);
 
@@ -392,28 +407,37 @@ function iniciarBlocka(imagenesCargadas) {
                 ctx.restore();
             }
 
-            // Barra de progreso simple debajo de la imagen
             const barraAncho = 340;
             const barraAlto = 14;
             const barraX = (canvas.width - barraAncho) / 2;
             const barraY = 395;
 
             dibujarRectanguloRedondeado(barraX, barraY, barraAncho, barraAlto, 7, "#111B14");
-            dibujarRectanguloRedondeado(barraX,barraY,Math.max(14, barraAncho * progreso),barraAlto,7,"#39FF78");
+            dibujarRectanguloRedondeado(
+                barraX,
+                barraY,
+                Math.max(14, barraAncho * progreso),
+                barraAlto,
+                7,
+                "#39FF78"
+            );
 
             ctx.textAlign = "center";
-            ctx.fillStyle = "#E6F3E9";
+            ctx.fillStyle = elegida ? "#72FFA0" : "#E6F3E9";
             ctx.font = "bold 15px Orbitron";
-            ctx.fillText(elegida ? "CARGANDO... " + Math.round(progreso * 100) + "%", canvas.width / 2, 435);
+            ctx.fillText("CARGANDO... " + Math.round(progreso * 100) + "%",
+                canvas.width / 2,
+                435
+            );
         }
 
         function avanzar() {
             paso++;
 
             if (paso < totalPasos) {
-                const aleatoria = imagenesDisponibles[Math.floor(Math.random() * imagenesDisponibles.length)];
-                dibujarEstado(aleatoria, paso / totalPasos, false);
-                animacion = setTimeout(avanzar, 200);
+                indiceActual = (indiceActual + 1) % imagenesCargadas.length;
+                dibujarEstado(indiceActual, paso / totalPasos, false);
+                animacion = setTimeout(avanzar, delayMs);
                 return;
             }
 
@@ -424,7 +448,7 @@ function iniciarBlocka(imagenesCargadas) {
             animacion = setTimeout(() => {
                 piezas = [];
                 mostrarSeleccionCantidad();
-            }, 650);
+            }, 900);
         }
 
         avanzar();
