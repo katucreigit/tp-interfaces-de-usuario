@@ -939,7 +939,6 @@ function iniciarBlocka(imagenesCargadas) {
     }
 
     function mostrarVictoria() {
-
         juegoTerminado = true;
         clearInterval(temporizador);
         temporizador = null;
@@ -950,44 +949,26 @@ function iniciarBlocka(imagenesCargadas) {
             nivelesDesbloqueados++;
         }
 
-        const imagen = imagenesCargadas[imagenSeleccionada];
-
         dibujarFondo();
 
-        if (imagen && imagen.complete && imagen.naturalWidth > 0) {
-            const alto = 220;
-            const ancho = alto * (cantidadPiezas / 4);
-            const x = (canvas.width - ancho) / 2;
-            const y = 25;
-
-            ctx.save();
-            ctx.beginPath();
-            ctx.roundRect(x, y, ancho, alto, 14);
-            ctx.clip();
-
-            ctx.drawImage(imagen, recorteX, recorteY, recorteAncho, recorteAlto, x, y, ancho, alto);
-
-            ctx.restore();
-        }
-
-        dibujarTarjeta(100, 265, 700, 225, true);
+        dibujarTarjeta(100, 115, 700, 265, true);
 
         ctx.textAlign = "center";
         ctx.fillStyle = "#39FF78";
         ctx.font = "bold 27px Orbitron";
-        ctx.fillText(nivel < 6 ? "¡NIVEL COMPLETADO!" : "¡JUEGO COMPLETADO!", canvas.width / 2, 310);
+        ctx.fillText(nivel < 6 ? "¡NIVEL COMPLETADO!" : "¡JUEGO COMPLETADO!", canvas.width / 2, 160);
 
         ctx.fillStyle = "#E6F3E9";
         ctx.font = "19px 'Asap Condensed'";
-        ctx.fillText("¡Muy bien! Reconstruiste la imagen", canvas.width / 2, 342);
+        ctx.fillText("¡Muy bien! Reconstruiste la imagen", canvas.width / 2, 192);
 
         ctx.fillStyle = "#B7C9BC";
         ctx.font = "17px Orbitron";
-        ctx.fillText("TIEMPO: " + tiempo + " s", canvas.width / 2, 373);
+        ctx.fillText("TIEMPO: " + tiempo + " s", canvas.width / 2, 223);
 
         ctx.fillStyle = nuevoRecord ? "#39FF78" : "#D7E7DB";
         ctx.font = "16px 'Asap Condensed'";
-        ctx.fillText(nuevoRecord ? "✦ ¡NUEVO RÉCORD! ✦" : obtenerTextoRecord(), canvas.width / 2, 398);
+        ctx.fillText(nuevoRecord ? "✦ ¡NUEVO RÉCORD! ✦" : obtenerTextoRecord(), canvas.width / 2, 248);
 
         const botones = [
             {
@@ -1023,7 +1004,7 @@ function iniciarBlocka(imagenesCargadas) {
         }
 
         botones.forEach(boton => {
-            dibujarBoton(boton.texto,boton.x,425,boton.ancho,45,true,13,boton.icono);
+            dibujarBoton(boton.texto, boton.x, 295, boton.ancho, 45, true, 13, boton.icono);
         });
 
         canvas.onclick = event => {
@@ -1031,7 +1012,7 @@ function iniciarBlocka(imagenesCargadas) {
 
             for (const boton of botones) {
                 if (x >= boton.x && x <= boton.x + boton.ancho &&
-                    y >= 425 && y <= 470
+                    y >= 295 && y <= 340
                 ) {
                     boton.accion();
                     return;
