@@ -368,24 +368,22 @@ function iniciarBlocka(imagenesCargadas) {
         }
 
         const imagenFinal = imagenesDisponibles[Math.floor(Math.random() * imagenesDisponibles.length)];
-        const totalPasos = 8;
+        const totalPasos = 6;
         let paso = 0;
 
-        function renderizar(indice, pulso = 1, confirmada = false) {
+        function dibujarEstado(indice, progreso, elegida = false) {
             dibujarFondo();
             dibujarEncabezado(
-                confirmada ? "¡IMAGEN ELEGIDA!" : "SORTEANDO IMAGEN",
-                confirmada ? "Listo para armar el puzzle" : "Buscando tu próxima imagen..."
+                elegida ? "¡IMAGEN ELEGIDA!" : "ELIGIENDO IMAGEN",
+                elegida ? "Todo listo para armar el puzzle" : "Seleccionando una imagen al azar..."
             );
 
-            const baseAncho = 360;
-            const baseAlto = 250;
-            const ancho = baseAncho * pulso;
-            const alto = baseAlto * pulso;
+            const ancho = 360;
+            const alto = 230;
             const x = (canvas.width - ancho) / 2;
-            const y = 260 - alto / 2;
+            const y = 125;
 
-            dibujarTarjeta(x - 10, y - 10, ancho + 20, alto + 20, confirmada);
+            dibujarTarjeta(x - 10, y - 10, ancho + 20, alto + 20, elegida);
 
             const imagen = imagenesCargadas[indice];
             if (imagen && imagen.complete && imagen.naturalWidth > 0) {
@@ -397,51 +395,53 @@ function iniciarBlocka(imagenesCargadas) {
                 ctx.restore();
             }
 
-            if (confirmada) {
-                ctx.save();
-                ctx.strokeStyle = "#39FF78";
-                ctx.lineWidth = 3;
-                ctx.beginPath();
-                ctx.roundRect(x - 14, y - 14, ancho + 28, alto + 28, 18);
-                ctx.stroke();
-                ctx.restore();
-            }
+            // Barra de progreso simple debajo de la imagen
+            const barraAncho = 340;
+            const barraAlto = 14;
+            const barraX = (canvas.width - barraAncho) / 2;
+            const barraY = 395;
+
+            dibujarRectanguloRedondeado(barraX, barraY, barraAncho, barraAlto, 7, "#111B14");
+            dibujarRectanguloRedondeado(
+                barraX,
+                barraY,
+                Math.max(14, barraAncho * progreso),
+                barraAlto,
+                7,
+                "#39FF78"
+            );
 
             ctx.textAlign = "center";
-            ctx.fillStyle = confirmada ? "#FFFFFF" : "#91FFA9";
-            ctx.font = "bold 16px Orbitron";
+            ctx.fillStyle = "#E6F3E9";
+            ctx.font = "bold 15px Orbitron";
             ctx.fillText(
-                (confirmada ? "✓ IMAGEN " : "PROBANDO IMAGEN ") + (indice + 1),
+                elegida ? "✓ IMAGEN " + (indice + 1) : "CARGANDO AZAR... " + Math.round(progreso * 100) + "%",
                 canvas.width / 2,
-                425
+                435
             );
         }
 
-        function tick() {
+        function avanzar() {
             paso++;
 
-            if (paso <= totalPasos) {
+            if (paso < totalPasos) {
                 const aleatoria = imagenesDisponibles[Math.floor(Math.random() * imagenesDisponibles.length)];
-                const pulso = paso % 2 === 0 ? 1.03 : 0.98;
-                renderizar(aleatoria, pulso, false);
-                animacion = setTimeout(tick, 120);
+                dibujarEstado(aleatoria, paso / totalPasos, false);
+                animacion = setTimeout(avanzar, 140);
                 return;
             }
 
             imagenSeleccionada = imagenFinal;
             imagenAnterior = imagenFinal;
-            renderizar(imagenFinal, 1.04, true);
+            dibujarEstado(imagenFinal, 1, true);
 
             animacion = setTimeout(() => {
-                renderizar(imagenFinal, 1, true);
-                animacion = setTimeout(() => {
-                    piezas = [];
-                    mostrarSeleccionCantidad();
-                }, 550);
-            }, 180);
+                piezas = [];
+                mostrarSeleccionCantidad();
+            }, 650);
         }
 
-        tick();
+        avanzar();
     }
 
     function mostrarSeleccionNivel() {
