@@ -1,0 +1,276 @@
+#juego {
+  position: relative;
+  width: 900px;
+  height: 500px;
+  overflow: hidden;
+}
+
+#pato {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 200px;
+  height: 200px;
+  background-image: url("../img/runner/pato-volando.png");
+  background-repeat: no-repeat;
+  background-size: 2000px 200px;
+  animation: volar 0.75s steps(10) infinite;
+  z-index: 20;
+}
+#pato.impulso {
+  background-image: url("../img/runner/pato-impulso.png");
+  animation: impulso 0.5s steps(10) infinite;
+}
+#pato.choque {
+  background-image: url("../img/runner/pato-choque.png");
+  background-size: 4000px 200px; 
+  animation: choque 1.2s steps(20) forwards;
+}
+
+@keyframes volar {
+  0% { background-position-x: 0px; }
+  100% { background-position-x: -2000px; }
+}
+
+@keyframes impulso {
+  0% { background-position-x: 0px; }
+  100% { background-position-x: -2000px; }
+}
+
+@keyframes choque {
+    0% {
+        background-position-x: 0px;
+        opacity: 1;
+    }
+    15% {
+        opacity: 0.2;
+    }
+    30% {
+        opacity: 1;
+    }
+    45% {
+        opacity: 0.2;
+    }
+    60% {
+        opacity: 1;
+    }
+    75% {
+        opacity: 0.2;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        background-position-x: -4000px;
+        opacity: 1;
+    }
+}
+
+#troncos {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+}
+.tronco {
+  position: absolute;
+  width: 80px;
+  background-image: url("../img/runner/tronco.png");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+.tronco-arriba {
+  transform: scaleY(-1); 
+}
+
+
+.moneda {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  background-image: url("../img/runner/coin-sprite.png");
+  background-size: 400px 50px;
+  animation: girarMoneda 0.8s steps(8) infinite;
+  z-index: 12;
+  pointer-events: none;
+}
+
+@keyframes girarMoneda {
+  0% { background-position-x: 0px; }
+  100%   { background-position-x: -400px; }
+}
+
+.mosca {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 80px;
+  height: 80px;
+  background-image: url("../img/runner/mosca-sprite.png");
+  background-size: 800px 80px;
+  animation: volarMosca 0.5s steps(10) infinite;
+  z-index: 25;
+}
+
+@keyframes volarMosca {
+  0% { background-position-x: 0px; }
+  100%{ background-position-x: -800px; }
+}
+
+#hud-superior {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+#puntaje {
+  margin: 0;
+  white-space: nowrap;
+  font-size: 32px;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6), 0 0 20px rgba(255, 215, 0, 0.4);
+}
+.vidas {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.corazon {
+    font-size: 28px;
+    line-height: 1;
+    transition: transform 0.2s ease, filter 0.25s ease, opacity 0.25s ease;
+}
+.corazon.vacio {
+    filter: grayscale(100%);
+    opacity: 0.35;
+    transform: scale(0.9);
+}
+
+.texto-flotante {
+  position: absolute;
+  font-size: 28px;
+  font-weight: bold;
+  color: #FFD700;
+  text-shadow: 2px 2px 0 #000;
+  z-index: 30;
+  pointer-events: none;
+  animation: flotar 0.8s ease-out forwards;
+}
+
+@keyframes flotar {
+  0% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-40px); }
+}
+
+.capa {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-repeat: repeat-x;
+  background-size: 900px auto;
+}
+
+.capa-fondo {
+  background-image: url("../img/runner/fondo.png");
+  z-index: 1;
+}
+.capa-nubes {
+  background-image: url("../img/runner/nubes.png");
+  z-index: 2;
+}
+.capa-cerca {
+  background-image: url("../img/runner/cerca.png");
+  z-index: 3;
+}
+.capa-arbustos {
+  background-image: url("../img/runner/arbustos.png");
+  z-index: 4;
+}
+.capa-piso {
+  background-image: url("../img/runner/piso.png");
+  z-index: 10;
+}
+
+#pantalla-inicio, #pantalla-reinicio {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 30;
+    color: white;
+    text-align: center;
+    cursor: pointer;
+}
+#pantalla-inicio h1{
+     font-family: "Luckiest Guy";
+     font-size: 80px;
+     margin-bottom: 15px;
+}
+#pantalla-reinicio h1 {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+#pantalla-inicio p, #pantalla-reinicio p {
+    font-size: 24px;
+    font-weight: bold;
+}
+#pantalla-reinicio #puntaje-final {
+    display: block;
+    font-size: 60px;
+    font-weight: 900;
+    line-height: 1;
+    color: #ffd447;
+    text-shadow: 3px 4px 0 #a65b16;
+    margin: 12px 0 20px;
+}
+
+/* tooltips sobre #juego*/
+.barra-juego {
+  position: relative;
+  z-index: 50;
+  overflow: visible;
+}
+
+.barra-juego .tooltip-acento::after,
+.barra-juego .tooltip-acento::before {
+  z-index: 9999;
+  pointer-events: none;
+}
+
+#contenedorJuegoCompleto .pantalla-carga {
+  width: 900px;
+  height: 500px;
+  margin-top: 20px;
+  overflow: hidden;
+  position: relative;
+}
+
+#contenedorJuegoCompleto .pantalla-carga img {
+  width: 100%;
+  height: 100%;
+  margin-top: 0;
+  object-fit: cover;
+  filter: blur(3px) brightness(0.45);
+}
+
+#contenedorJuegoCompleto .pantallaJuego {
+  display: none;
+}
+
+#contenedorJuegoCompleto .pantallaJuego #juego {
+  margin-top: 20px;
+}
