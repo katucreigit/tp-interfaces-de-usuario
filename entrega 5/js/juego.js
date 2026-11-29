@@ -1,37 +1,52 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-    // PANTALLA DE CARGA
-    const loaderImg = document.querySelector("#loaderImg"),
-        barra = document.querySelector(".progreso"),
-        porcentaje = document.querySelector("#porcentaje"),
-        pantallaCarga = document.querySelector("#pantallaCarga"),
-        pantallaFinal = document.querySelector("#pantallaFinal");
+    function iniciarCarga(barra, porcentaje, pantallaOcultar, pantallaMostrar, duracion) {
+        if (!barra) return;
+
+        let progreso = 0;
+
+        const intervalo = setInterval(() => {
+            progreso += 20;
+            barra.style.width = progreso + "%";
+
+            if (porcentaje) {
+                porcentaje.textContent = progreso + "%";
+            }
+
+            if (progreso >= 100) {
+                clearInterval(intervalo);
+
+                setTimeout(() => {
+                    if (pantallaOcultar) pantallaOcultar.style.display = "none";
+                    if (pantallaMostrar) pantallaMostrar.style.display = "block";
+                }, 500);
+            }
+        }, duracion);
+    }
+
+   // PANTALLA DE CARGA
+    const loaderImg = document.querySelector("#loaderImg");
 
     if (loaderImg) {
         setInterval(() => loaderImg.classList.toggle("latido"), 400);
     }
 
-    if (barra) {
-        let progresoMain = 0;
+    iniciarCarga(
+        document.querySelector(".progreso"),
+        document.querySelector("#porcentaje"),
+        document.querySelector("#pantallaCarga"),
+        document.querySelector("#pantallaFinal"),
+        500
+    );
 
-        const intervaloCarga = setInterval(() => {
-            progresoMain += 20;
-            barra.style.width = progresoMain + "%";
-
-            if (porcentaje) {
-                porcentaje.textContent = progresoMain + "%";
-            }
-
-            if (progresoMain >= 100) {
-                clearInterval(intervaloCarga);
-
-                setTimeout(() => {
-                    if (pantallaCarga) pantallaCarga.style.display = "none";
-                    if (pantallaFinal) pantallaFinal.style.display = "block";
-                }, 500);
-            }
-        }, 500);
-    }
+    // PANTALLA DE CARGA DEL JUEGO
+    iniciarCarga(
+        document.querySelector(".game-progreso"),
+        document.querySelector("#gamePorcentaje"),
+        document.querySelector("#pantallaCargaJuego"),
+        document.querySelector("#pantallaJuego"),
+        1000
+    );
 
     // MENÚ BURGER
     const botonMenu = document.querySelector(".menu"),
@@ -44,52 +59,12 @@ document.addEventListener("DOMContentLoaded", () => {
             menuLateral.classList.toggle("abierto");
 
             if (iconoMenu) {
-                iconoMenu.classList.toggle(
-                    "fa-bars-staggered",
-                    menuLateral.classList.contains("abierto")
-                );
+                iconoMenu.classList.toggle("fa-bars-staggered", menuLateral.classList.contains("abierto"));
 
-                iconoMenu.classList.toggle(
-                    "fa-bars",
-                    !menuLateral.classList.contains("abierto")
-                );
+                iconoMenu.classList.toggle("fa-bars", !menuLateral.classList.contains("abierto"));
             }
         });
     }
-
-    // PANTALLA DE CARGA DEL JUEGO
-    const pantallaCargaJuego = document.querySelector("#pantallaCargaJuego"),
-        pantallaGame = document.querySelector("#pantallaJuego"),
-        gameBarra = document.querySelector(".game-progreso"),
-        gamePorcentaje = document.querySelector("#gamePorcentaje");
-
-    if (gameBarra) {
-        let progresoGame = 0;
-
-        const intervaloGameBarra = setInterval(() => {
-            progresoGame += 20;
-            gameBarra.style.width = progresoGame + "%";
-
-            if (gamePorcentaje) {
-                gamePorcentaje.textContent = progresoGame + "%";
-            }
-
-            if (progresoGame >= 100) {
-                clearInterval(intervaloGameBarra);
-
-                setTimeout(() => {
-                    if (pantallaCargaJuego) {
-                        pantallaCargaJuego.style.display = "none";
-                    }
-
-                    if (pantallaGame) {
-                        pantallaGame.style.display = "block";
-                    }
-                }, 500);
-            }
-        }, 1000);
-    }
-
     // FAVORITOS
     document.querySelectorAll(".favorito").forEach(boton => {
         boton.addEventListener("click", function () {
@@ -204,58 +179,38 @@ document.addEventListener("DOMContentLoaded", () => {
             menuAjustes.classList.remove("abierto");
         });
     }
+    // MODALES DE COMPARTIR E INSTRUCCIONES
+    function configurarModal(idModal, idAbrir, idCerrar) {
+        const modal = document.getElementById(idModal);
+        const botonAbrir = document.getElementById(idAbrir);
+        const botonCerrar = document.getElementById(idCerrar);
 
-    // MODAL COMPARTIR
-    const botonAbrirCompartir = document.getElementById("abrirModalCompartir"),
-        botonCerrarCompartir = document.getElementById("cerrarModal"),
-        modalCompartir = document.getElementById("modalCompartir");
+        if (!modal) return;
 
-    if (botonAbrirCompartir && modalCompartir) {
-        botonAbrirCompartir.addEventListener("click", () => {
-            modalCompartir.style.display = "flex";
-        });
-    }
+        if (botonAbrir) {
+            botonAbrir.addEventListener("click", () => {
+                modal.style.display = "flex";
+            });
+        }
 
-    if (botonCerrarCompartir && modalCompartir) {
-        botonCerrarCompartir.addEventListener("click", () => {
-            modalCompartir.style.display = "none";
-        });
-    }
+        if (botonCerrar) {
+            botonCerrar.addEventListener("click", () => {
+                modal.style.display = "none";
+            });
+        }
 
-    if (modalCompartir) {
-        modalCompartir.addEventListener("click", event => {
-            if (event.target === modalCompartir) {
-                modalCompartir.style.display = "none";
+        modal.addEventListener("click", event => {
+            if (event.target === modal) {
+                modal.style.display = "none";
             }
         });
     }
 
-    // MODAL INSTRUCCIONES
-    const botonAbrirInstrucciones = document.getElementById("abrirInstrucciones"),
-        botonCerrarInstrucciones = document.getElementById("cerrarInstrucciones"),
-        modalInstrucciones = document.getElementById("modalInstrucciones");
+    configurarModal("modalCompartir", "abrirModalCompartir", "cerrarModal");
 
-    if (botonAbrirInstrucciones && modalInstrucciones) {
-        botonAbrirInstrucciones.addEventListener("click", () => {
-            modalInstrucciones.style.display = "flex";
-        });
-    }
+    configurarModal("modalInstrucciones", "abrirInstrucciones", "cerrarInstrucciones");
 
-    if (botonCerrarInstrucciones && modalInstrucciones) {
-        botonCerrarInstrucciones.addEventListener("click", () => {
-            modalInstrucciones.style.display = "none";
-        });
-    }
-
-    if (modalInstrucciones) {
-        modalInstrucciones.addEventListener("click", event => {
-            if (event.target === modalInstrucciones) {
-                modalInstrucciones.style.display = "none";
-            }
-        });
-    }
-
-        // MODAL IMAGEN DEL JUEGO
+    // MODAL IMAGEN DEL JUEGO
     const imagenInstrucciones = document.querySelector(".video-imagen"),
         modalImagen = document.getElementById("modalImagen"),
         botonCerrarImagen = document.getElementById("cerrarModalImagen")
@@ -303,32 +258,30 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // PANTALLA COMPLETA DEL JUEGO
-    const botonPantallaCompleta = document.getElementById("botonPantallaCompleta"),
-    contenedorJuegoCompleto = document.getElementById("contenedorJuegoCompleto");
+    // PANTALLA COMPLETA DEL JUEGO
+    const botonPantallaCompleta = document.getElementById("botonPantallaCompleta");
+    const contenedorJuegoCompleto = document.getElementById("contenedorJuegoCompleto");
 
     if (botonPantallaCompleta && contenedorJuegoCompleto) {
 
-    botonPantallaCompleta.addEventListener("click", () => {
-        if (!document.fullscreenElement) {
-            contenedorJuegoCompleto.requestFullscreen();
-        } else {
-            document.exitFullscreen();
-        }
-    });
+        botonPantallaCompleta.addEventListener("click", () => {
+            if (!document.fullscreenElement) {
+                contenedorJuegoCompleto.requestFullscreen();
+            } else {
+                document.exitFullscreen();
+            }
+        });
 
-    document.addEventListener("fullscreenchange", () => {
-        const icono = botonPantallaCompleta.querySelector("i");
+        document.addEventListener("fullscreenchange", () => {
+            const icono = botonPantallaCompleta.querySelector("i");
+            const estaEnPantallaCompleta = !!document.fullscreenElement;
 
-        if (document.fullscreenElement) {
-            // Estamos en pantalla completa
-            icono.className = "fa-solid fa-down-left-and-up-right-to-center";
-            botonPantallaCompleta.setAttribute("data-tooltip", "Achicar pantalla");
-        } else {
-            // Volvimos a pantalla normal
-            icono.className = "fa-solid fa-up-right-and-down-left-from-center";
-            botonPantallaCompleta.setAttribute("data-tooltip", "Agrandar pantalla");
-        }
-    });
+            if (icono) {
+                icono.className = estaEnPantallaCompleta ? "fa-solid fa-down-left-and-up-right-to-center" : "fa-solid fa-up-right-and-down-left-from-center";
+            }
+
+            botonPantallaCompleta.setAttribute("data-tooltip", estaEnPantallaCompleta ? "Achicar pantalla" : "Agrandar pantalla");
+        });
     }
 
     // LIKES
