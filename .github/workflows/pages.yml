@@ -1,4 +1,3 @@
-
 name: Deploy GitHub Pages
 
 on:
@@ -29,6 +28,7 @@ jobs:
           mkdir -p _site/3
           mkdir -p _site/4
           mkdir -p _site/5
+          mkdir -p "_site/entrega final"
 
           # ENTREGA 1
           cp "entrega 1/index.html" _site/1/index.html
@@ -47,6 +47,9 @@ jobs:
 
           # ENTREGA 5
           cp -r "entrega 5/." _site/5/
+
+          # ENTREGA FINAL
+          cp -r "entrega final/." "_site/entrega final/"
 
           # Verificar archivos
           find _site -type f
