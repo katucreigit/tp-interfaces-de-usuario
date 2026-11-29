@@ -368,25 +368,26 @@ function iniciarBlocka(imagenesCargadas) {
         }
 
         const imagenFinal = imagenesDisponibles[Math.floor(Math.random() * imagenesDisponibles.length)];
-        let indiceActual = 0;
-        let giros = 0;
-        const totalGiros = 10;
+        const totalPasos = 8;
+        let paso = 0;
 
-        function dibujarCuadro(indice, fijada = false) {
+        function renderizar(indice, pulso = 1, confirmada = false) {
             dibujarFondo();
             dibujarEncabezado(
-                fijada ? "¡IMAGEN SELECCIONADA!" : "ELIGIENDO IMAGEN",
-                fijada ? "Preparando el desafío..." : "Buscando imagen..."
+                confirmada ? "¡IMAGEN ELEGIDA!" : "SORTEANDO IMAGEN",
+                confirmada ? "Listo para armar el puzzle" : "Buscando tu próxima imagen..."
             );
 
-            const imagen = imagenesCargadas[indice];
-            const ancho = 360;
-            const alto = 250;
+            const baseAncho = 360;
+            const baseAlto = 250;
+            const ancho = baseAncho * pulso;
+            const alto = baseAlto * pulso;
             const x = (canvas.width - ancho) / 2;
-            const y = 135;
+            const y = 260 - alto / 2;
 
-            dibujarTarjeta(x - 10, y - 10, ancho + 20, alto + 20, fijada);
+            dibujarTarjeta(x - 10, y - 10, ancho + 20, alto + 20, confirmada);
 
+            const imagen = imagenesCargadas[indice];
             if (imagen && imagen.complete && imagen.naturalWidth > 0) {
                 ctx.save();
                 ctx.beginPath();
@@ -396,34 +397,51 @@ function iniciarBlocka(imagenesCargadas) {
                 ctx.restore();
             }
 
+            if (confirmada) {
+                ctx.save();
+                ctx.strokeStyle = "#39FF78";
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.roundRect(x - 14, y - 14, ancho + 28, alto + 28, 18);
+                ctx.stroke();
+                ctx.restore();
+            }
+
             ctx.textAlign = "center";
-            ctx.fillStyle = fijada ? "#FFFFFF" : "#39FF78";
+            ctx.fillStyle = confirmada ? "#FFFFFF" : "#91FFA9";
             ctx.font = "bold 16px Orbitron";
-            ctx.fillText((fijada ? "✓ IMAGEN " : "IMAGEN ") + (indice + 1), canvas.width / 2, 425);
+            ctx.fillText(
+                (confirmada ? "✓ IMAGEN " : "PROBANDO IMAGEN ") + (indice + 1),
+                canvas.width / 2,
+                425
+            );
         }
 
-        function pasoAnimacion() {
-            giros++;
+        function tick() {
+            paso++;
 
-            if (giros >= totalGiros) {
-                imagenSeleccionada = imagenFinal;
-                imagenAnterior = imagenFinal;
-                dibujarCuadro(imagenFinal, true);
-
-                animacion = setTimeout(() => {
-                    piezas = [];
-                    mostrarSeleccionCantidad();
-                }, 700);
+            if (paso <= totalPasos) {
+                const aleatoria = imagenesDisponibles[Math.floor(Math.random() * imagenesDisponibles.length)];
+                const pulso = paso % 2 === 0 ? 1.03 : 0.98;
+                renderizar(aleatoria, pulso, false);
+                animacion = setTimeout(tick, 120);
                 return;
             }
 
-            indiceActual = (indiceActual + 1) % imagenesCargadas.length;
-            dibujarCuadro(indiceActual, false);
+            imagenSeleccionada = imagenFinal;
+            imagenAnterior = imagenFinal;
+            renderizar(imagenFinal, 1.04, true);
 
-            animacion = setTimeout(pasoAnimacion, 80 + giros * 15);
+            animacion = setTimeout(() => {
+                renderizar(imagenFinal, 1, true);
+                animacion = setTimeout(() => {
+                    piezas = [];
+                    mostrarSeleccionCantidad();
+                }, 550);
+            }, 180);
         }
 
-        pasoAnimacion();
+        tick();
     }
 
     function mostrarSeleccionNivel() {
