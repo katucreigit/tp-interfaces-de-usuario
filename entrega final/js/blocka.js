@@ -684,8 +684,9 @@ function iniciarBlocka(imagenesCargadas) {
         mostrarImagenSeleccionada();
 
         if (verificarPuzzle()) {
-            mostrarVictoria();
-        }
+			completarConRevelacion();
+			return; 
+		}
     }
 
     function mostrarImagenSeleccionada() {
@@ -817,9 +818,10 @@ function iniciarBlocka(imagenesCargadas) {
             pieza.rotacion = (pieza.rotacion + 270) % 360;
             mostrarImagenSeleccionada();
 
-            if (verificarPuzzle()) {
-                mostrarVictoria();
-            }
+           if (verificarPuzzle()) {
+				completarConRevelacion();
+				return;
+			}
         };
 
         canvas.oncontextmenu = event => {
@@ -853,9 +855,90 @@ function iniciarBlocka(imagenesCargadas) {
     function verificarPuzzle() {
         return piezas.every(pieza => pieza.rotacion === 0);
     }
+    function mostrarImagenOriginalEnTablero() {
+        const imagen = imagenesCargadas[imagenSeleccionada];
+        if (!imagen || !imagen.complete || imagen.naturalWidth === 0) return;
+
+        dibujarFondo();
+        dibujarEncabezado("BLOCKA", "¡Imagen reconstruida!");
+
+        const panelX = canvas.width - 215;
+        const panelY = 20;
+        const panelAncho = 185;
+        const panelAlto = 42;
+
+        dibujarRectanguloRedondeado(panelX, panelY, panelAncho, panelAlto, 12, "#111B14");
+        ctx.strokeStyle = "#39FF78";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(panelX, panelY, panelAncho, panelAlto, 12);
+        ctx.stroke();
+
+        ctx.fillStyle = "#39FF78";
+        ctx.font = "bold 15px Orbitron";
+        ctx.textAlign = "center";
+        ctx.fillText("TIEMPO " + tiempo + " s", panelX + panelAncho / 2, panelY + 27);
+
+        const columnas = cantidadPiezas / 2;
+        const anchoPieza = 150;
+        const altoPieza = 150;
+        const separacionX = anchoPieza;
+        const separacionY = altoPieza;
+        const xInicial = canvas.width / 2 - ((columnas - 1) * separacionX) / 2;
+        const yInicial = 220;
+
+        dibujarRectanguloRedondeado(25, 120, 850, 360, 18, "rgba(7, 16, 10, 0.55)");
+        ctx.strokeStyle = "#39FF78";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(25, 120, 850, 360, 18);
+        ctx.stroke();
+
+        const anchoOrigen = recorteAncho / columnas;
+        const altoOrigen = recorteAlto / 2;
+
+        piezas.forEach(pieza => {
+            const centroX = xInicial + pieza.columna * separacionX;
+            const centroY = yInicial + pieza.fila * separacionY;
+            const xOrigen = recorteX + pieza.columna * anchoOrigen;
+            const yOrigen = recorteY + pieza.fila * altoOrigen;
+
+            ctx.drawImage(
+                imagen,
+                xOrigen,
+                yOrigen,
+                anchoOrigen,
+                altoOrigen,
+                centroX - anchoPieza / 2,
+                centroY - altoPieza / 2,
+                anchoPieza,
+                altoPieza
+            );
+
+            ctx.strokeStyle = "#39FF78";
+            ctx.lineWidth = 2;
+            ctx.strokeRect(centroX - anchoPieza / 2, centroY - altoPieza / 2, anchoPieza, altoPieza);
+        });
+
+        canvas.onclick = null;
+        canvas.oncontextmenu = event => event.preventDefault();
+    }
+
+    function completarConRevelacion() {
+        juegoTerminado = true;
+        clearInterval(temporizador);
+        temporizador = null;
+        clearTimeout(animacion);
+
+        mostrarImagenOriginalEnTablero();
+
+        animacion = setTimeout(() => {
+            animacion = null;
+            mostrarVictoria();
+        }, 2000);
+    }
 
     function mostrarVictoria() {
-        if (juegoTerminado) return;
 
         juegoTerminado = true;
         clearInterval(temporizador);
