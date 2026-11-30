@@ -1605,26 +1605,4 @@ hr {
     transform: translate(100px, 0) scale(1);
 }
 
-/* TABLERO PEG SOLITAIRE */
 
-#tableroJuego {
-    width: 630px;
-    height: 630px;
-    margin: 30px auto;
-    position: relative;
-
-    background-image: url("img/tablero.jpg");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-}
-
-/* FICHAS */
-
-.ficha {
-    position: absolute;
-    width: 60px;
-    height: 60px;
-    object-fit: cover;
-    border-radius: 50%;
-}
