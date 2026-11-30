@@ -17,6 +17,11 @@ class runnerController {
 
     configurarControles() {
         document.addEventListener('keydown', (e) => {
+		    if (e.code === 'KeyP') {
+				e.preventDefault();
+				this.modelo.alternarPausa();
+				return;
+			}
             if ((e.code === 'Space' || e.code === 'ArrowUp') && !e.repeat) {
                 e.preventDefault();
                 this.registrarImpulso();

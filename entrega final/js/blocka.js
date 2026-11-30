@@ -64,11 +64,11 @@ function iniciarBlocka(imagenesCargadas) {
         ctx.restore();
     }
 
-    function dibujarBoton(texto, x, y, ancho, alto, seleccionado = true, tamano = 16, icono = null) {
-        dibujarRectanguloRedondeado(x, y, ancho, alto, 12,seleccionado ? "#39FF78" : "#17251B");
+    function dibujarBoton(texto, x, y, ancho, alto, seleccionado = true, tamano = 16, icono = null, colorBorde = null) {
+        dibujarRectanguloRedondeado(x, y, ancho, alto, 12, seleccionado ? "#39FF78" : "#17251B");
 
-        ctx.strokeStyle = seleccionado ? "#72FFA0" : "#31583C";
-        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = colorBorde || (seleccionado ? "#72FFA0" : "#31583C");
+        ctx.lineWidth = colorBorde ? 2.5 : 1.5;
         ctx.beginPath();
         ctx.roundRect(x, y, ancho, alto, 12);
         ctx.stroke();
@@ -819,8 +819,9 @@ function mostrarSeleccion() {
             pieza.rotacion = (pieza.rotacion + 90) % 360;
             mostrarImagenSeleccionada();
 
-            if (verificarPuzzle()) {
-                mostrarVictoria();
+			if (verificarPuzzle()) {
+                completarConRevelacion();
+                return false;
             }
 
             return false;

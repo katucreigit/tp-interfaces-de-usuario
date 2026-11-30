@@ -9,6 +9,7 @@ class runnerView {
         this.puntajeFinal = document.getElementById('puntaje-final');
         this.contenedorVidas = document.getElementById('vidas');
         this.spanPuntos = document.getElementById('puntos');
+        this.cartelPausa = document.getElementById('cartel-pausa');
 
         this.puntajeAnterior = 0;
         this.elementosTroncos = new Map();
@@ -40,6 +41,9 @@ class runnerView {
         this.dibujarItems(modelo);
         this.actualizarVidas(modelo);
         this.actualizarPuntaje(modelo);
+        if (this.pato) {
+            this.pato.classList.toggle('brillo-moneda', modelo.pato.tiempoBrilloMoneda > 0);
+        }
     }
     
    actualizarFondoYPato(modelo) {
@@ -49,7 +53,8 @@ class runnerView {
         });
 
         if (this.pato) {
-            this.pato.style.transform = `translate(${modelo.pato.x}px, ${modelo.pato.y}px) rotate(${modelo.pato.rotacion}deg)`;
+            const escala = modelo.tiempoHechizo > 0 ? 0.65 : 1;
+            this.pato.style.transform = `translate(${modelo.pato.x}px, ${modelo.pato.y}px) rotate(${modelo.pato.rotacion}deg) scale(${escala})`;
         }
     }
 
@@ -64,6 +69,9 @@ class runnerView {
             if (this.mejorRecord) this.mejorRecord.textContent = record;
             if (this.puntajeFinal) this.puntajeFinal.textContent = modelo.puntajeFinal;
         }
+        if (this.cartelPausa) {
+			this.cartelPausa.style.display = modelo.estado === 'pausado' ? 'flex' : 'none';
+		}
     }
 
     actualizarEstadoPato(modelo) {
