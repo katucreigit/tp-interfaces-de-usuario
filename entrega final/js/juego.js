@@ -24,20 +24,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }, duracion);
     }
 
-   // PANTALLA DE CARGA
-    const loaderImg = document.querySelector("#loaderImg");
-
-    if (loaderImg) {
-        setInterval(() => loaderImg.classList.toggle("latido"), 400);
-    }
-
-    iniciarCarga(
-        document.querySelector(".progreso"),
-        document.querySelector("#porcentaje"),
-        document.querySelector("#pantallaCarga"),
-        document.querySelector("#pantallaFinal"),
-        500
-    );
 
     // PANTALLA DE CARGA DEL JUEGO
     iniciarCarga(
@@ -206,52 +192,54 @@ document.addEventListener("DOMContentLoaded", () => {
     configurarModal("modalInstrucciones", "abrirInstrucciones", "cerrarInstrucciones");
 
     // MODAL IMAGEN DEL JUEGO
-    const imagenInstrucciones = document.querySelector(".video-imagen"),
-        modalImagen = document.getElementById("modalImagen"),
-        botonCerrarImagen = document.getElementById("cerrarModalImagen")
-        
+	const imagenesInstrucciones = document.querySelectorAll(".tutorial-imagen"),
+		modalImagen = document.getElementById("modalImagen"),
+		imagenAmpliada = document.getElementById("imagenAmpliada"),
+		botonCerrarImagen = document.getElementById("cerrarModalImagen");
 
-    function abrirModalImagen() {
-        if (modalImagen) {
-            modalImagen.style.display = "flex";
-        }
-    }
+	// Abrir modal
+	function abrirModalImagen(imagen) {
+		if (modalImagen && imagenAmpliada) {
+		    imagenAmpliada.src = imagen.src;
+		    imagenAmpliada.alt = imagen.alt;
+		    modalImagen.style.display = "flex";
+		}
+	}
 
-    function cerrarModalImagen() {
-        if (modalImagen) {
-            modalImagen.style.display = "none";
-        }
-    }
+	// Cerrar modal
+	function cerrarModalImagen() {
+		if (modalImagen) {
+		    modalImagen.style.display = "none";
+		}
+	}
 
-    // Abrir al tocar la imagen
-    if (imagenInstrucciones) {
-        imagenInstrucciones.addEventListener("click", abrirModalImagen);
-    }
+	// Eventos de las imágenes
+	imagenesInstrucciones.forEach(imagen => {
+		imagen.addEventListener("click", () => {
+		    abrirModalImagen(imagen.querySelector("img"));
+		});
+	});
 
-    // Cerrar con la cruz
-    if (botonCerrarImagen) {
-        botonCerrarImagen.addEventListener("click", event => {
-            event.stopPropagation();
-            cerrarModalImagen();
-        });
-    }
+	// Cerrar con la cruz
+	if (botonCerrarImagen) {
+		botonCerrarImagen.addEventListener("click", cerrarModalImagen);
+	}
 
-    // Cerrar al tocar el fondo
-    if (modalImagen) {
-        modalImagen.addEventListener("click", event => {
-            if (event.target === modalImagen) {
-                cerrarModalImagen();
-            }
-        });
-    }
+	// Cerrar tocando el fondo
+	if (modalImagen) {
+		modalImagen.addEventListener("click", event => {
+		    if (event.target === modalImagen) {
+		        cerrarModalImagen();
+		    }
+		});
+	}
 
-    // Cerrar con Escape
-    document.addEventListener("keydown", event => {
-        if (event.key === "Escape") {
-            cerrarModalImagen();
-        }
-    });
-
+	// Cerrar con Escape
+	document.addEventListener("keydown", event => {
+		if (event.key === "Escape") {
+		    cerrarModalImagen();
+		}
+	});
     // PANTALLA COMPLETA DEL JUEGO
     const botonPantallaCompleta = document.getElementById("botonPantallaCompleta");
     const contenedorJuegoCompleto = document.getElementById("contenedorJuegoCompleto");
@@ -464,7 +452,4 @@ document.addEventListener("DOMContentLoaded", () => {
             }, 2000);
         });
     }
-
-
-
 });

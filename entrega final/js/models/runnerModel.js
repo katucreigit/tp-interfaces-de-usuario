@@ -96,36 +96,41 @@ class runnerModel {
     }
 
     recibirDanio(rebote = false) {
-        if (this.pato.tiempoInvulnerable > 0) {
-            if (rebote) this.pato.velocidadY = IMPULSO_SALTO;
-            return;
-        }
+		if (this.pato.tiempoInvulnerable > 0) {
+		    if (rebote) this.pato.velocidadY = IMPULSO_SALTO;
+		    return;
+		}
 
-        this.vidas--;
-        this.pato.tiempoChoqueVisual = 1.2;
-        this.pato.tiempoInvulnerable = 3.0;
-        if (rebote) this.pato.velocidadY = IMPULSO_SALTO;
+		this.pato.tiempoChoqueVisual = 1.2;
+		this.pato.tiempoInvulnerable = 3.0;
 
-        if (this.vidas <= 0) {
-            this.perderPartida();
-        }
-    }
+		this.vidas--;
+
+		if (rebote) this.pato.velocidadY = IMPULSO_SALTO;
+
+		if (this.vidas <= 0) {
+		    this.perderPartida();
+		}
+	}
 
     aplicarEfectoItem(item) {
-        const datos = CONFIG_ITEMS[item.tipo];
-        if (!datos) return;
+		const datos = CONFIG_ITEMS[item.tipo];
+		if (!datos) return;
 
-        if (datos.puntos > 0) {
-            this.puntos += datos.puntos;
-            if (item.tipo === 'moneda') {
-                this.pato.tiempoBrilloMoneda = 1.8;
-            }
-        } else if (item.tipo === 'mosca') {
-            this.recibirDanio(false);
-        } else if (item.tipo === 'hechizo') {
-            this.tiempoHechizo = 5.0;
-        }
-    }
+		this.puntos += datos.puntos;
+
+		if (item.tipo === 'moneda') {
+		    this.pato.tiempoBrilloMoneda = 1.8;
+		}
+
+		if (item.tipo === 'mosca') {
+		    this.recibirDanio(false);
+		}
+
+		if (item.tipo === 'hechizo') {
+		    this.tiempoHechizo = 5.0;
+		}
+	}
 
     actualizar(dt) {
     	if (this.estado === 'pausado') return;

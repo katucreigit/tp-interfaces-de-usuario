@@ -642,13 +642,15 @@ button{
     line-height: 1.5;
     font-size: 15px;
 }
-.video {
+/* TUTORIAL */
+
+.tutorial {
     margin-top: 30px;
     display: flex;
     justify-content: center;
 }
 
-.video-imagen {
+.tutorial-imagen {
     position: relative;
     overflow: hidden;
     border-radius: 15px;
@@ -657,14 +659,20 @@ button{
     cursor: pointer;
 }
 
-.video-imagen img {
+.tutorial-imagen img {
     width: 100%;
     height: 100%;
     display: block;
     object-fit: contain;
     transition: transform 0.5s ease, filter 0.5s ease;
 }
-.video-overlay {
+
+.tutorial-imagen:hover img {
+    transform: scale(1.05);
+    filter: brightness(0.7);
+}
+
+.tutorial-overlay {
     position: absolute;
     inset: 0;
     display: flex;
@@ -676,7 +684,12 @@ button{
     opacity: 0;
     transition: opacity 0.3s ease;
 }
-.video-overlay i {
+
+.tutorial-imagen:hover .tutorial-overlay {
+    opacity: 1;
+}
+
+.tutorial-overlay i {
     width: 55px;
     height: 55px;
     border-radius: 50%;
@@ -685,43 +698,49 @@ button{
     align-items: center;
     background-color: #FFC035;
     color: #020810;
-    font-size: 20px;
-    padding-left: 3px;
-    transform: scale(0.8);
+    font-size: 22px;
     transition: transform 0.3s ease;
 }
-.video-overlay span {
+
+.tutorial-imagen:hover .tutorial-overlay i {
+    transform: scale(1.1);
+}
+
+.tutorial-overlay span {
     color: white;
     font-weight: 600;
 }
 
-.modal-imagen-contenido {
-    position: relative;
-    width: 85vw;
-    max-width: 900px;
-    display: flex;
+/* MODAL DE INSTRUCCIONES */
+
+.modal-imagen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
     justify-content: center;
     align-items: center;
+    padding: 10px;
+    background-color: rgba(0, 0, 0, 0.95);
 }
 
-.modal-imagen-contenido img {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-height: 85vh;
+.modal-imagen img {
+    width: 95vw;
+    height: 90vh;
     object-fit: contain;
-    border-radius: 10px;
+    display: block;
 }
 
-#modalImagen .cerrar-modal {
-    top: 10px;
-    right: 10px;
-    width: 40px;
-    height: 40px;
-}
-
-#modalImagen button {
-    font-size: 2.2rem;
+#cerrarModalImagen {
+    position: fixed;
+    top: 20px;
+    right: 25px;
+    z-index: 1001;
+    border: none;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    font-size: 35px;
+    cursor: pointer;
 }
 
 hr {

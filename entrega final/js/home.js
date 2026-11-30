@@ -70,12 +70,12 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const verCategorias = document.querySelector("#verCategorias");
-
-    verCategorias.addEventListener("click", function(e) {
-        e.preventDefault();
-        menuLateral.classList.add("abierto");
-    });
-
+	if (verCategorias) {
+		verCategorias.addEventListener("click", function(e) {
+		    e.preventDefault();
+		    menuLateral.classList.add("abierto");
+		});
+	}
     const modalCompra = document.querySelector("#modalCompra");
     const modalImagen = document.querySelector("#modalImagen");
     const modalTitulo = document.querySelector("#modalTitulo");

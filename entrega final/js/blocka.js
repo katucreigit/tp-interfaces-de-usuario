@@ -1043,32 +1043,4 @@ function mostrarSeleccion() {
 
     mostrarInicio();
 
-  //video tutorial
-    const video = document.querySelector(".video-imagen video");
-    const overlay = document.querySelector(".video-overlay");
-    const iconoVideo = overlay?.querySelector("i");
-
-    if (video && overlay) {
-        overlay.addEventListener("click", () => {
-            if (video.paused) {
-                video.play();
-            } else {
-                video.pause();
-            }
-        });
-
-        video.addEventListener("play", () => {
-            if (iconoVideo) {
-                iconoVideo.classList.remove("fa-play");
-                iconoVideo.classList.add("fa-pause");
-            }
-        });
-
-        video.addEventListener("pause", () => {
-            if (iconoVideo) {
-                iconoVideo.classList.remove("fa-pause");
-                iconoVideo.classList.add("fa-play");
-            }
-        });
-    }
 }

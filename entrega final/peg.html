@@ -453,7 +453,7 @@
                                 <i class="fa-regular fa-message"></i>
                             </a>
                         </div>
-                        </div>
+
                     </div>
                 </div>
 
@@ -525,29 +525,18 @@
                         ¿Podrás resolver el tablero sin quedar atrapado? ¡Demostrá tus habilidades y completá el desafío!
                     </p>
 
-                    <div class="video">
-                        <div class="video-imagen">
-                            <img src="img/juegoInstrucciones.jpg" alt="Spider-Man Peg Solitaire">
+                    <div class="tutorial">
+						<div class="tutorial-imagen">
+							<img src="img/juegoInstrucciones.jpg" alt="Instrucciones de Peg">
 
-                            <div class="video-overlay">
-                                <i class="fa-solid fa-play"></i>
-                                <span>Ver tutorial</span>
-                            </div>
-                        </div>
-                    </div>
+							<div class="tutorial-overlay">
+								<i class="fa-solid fa-circle-info"></i>
+								<span>Ver instrucciones</span>
+							</div>
+						</div>
+					</div>
                     
                 </section>
-
-                    <!-- Modal de imagen instrucciones -->
-                    <div id="modalImagen" class="modal">
-                        <div class="modal-imagen-contenido">
-                            <button id="cerrarModalImagen" class="cerrar-modal">
-                                &times;
-                            </button>
-
-                            <img src="img/juegoInstrucciones.jpg" alt="Instrucciones completas">
-                        </div>
-                    </div>
 
                 <hr>
 
@@ -649,6 +638,15 @@
             <i class="fa-solid fa-angles-up"></i>
         </a>
     </div>
+    <div class="modal-imagen" id="modalImagen">
+
+		    <button id="cerrarModalImagen">
+		        <i class="fa-solid fa-xmark"></i>
+		    </button>
+
+		    <img id="imagenAmpliada" src="" alt="">
+
+	</div>
 
     <!-- Footer -->
     <footer class="footer">

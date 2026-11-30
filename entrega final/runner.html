@@ -412,15 +412,14 @@
                 
                             <div id="pato" class="volando"></div>
                             <div id="troncos"></div>
-                
-                            <div id="hud-superior">
-                                <div id="puntaje">
-                                    Puntos: <span id="puntos">0</span>
-                                </div>
-                                <div id="vidas" class="vidas"></div>
+                                        <div id="hud-superior">
+                            <div id="puntaje">
+                                Puntos: <span id="puntos">0</span>
                             </div>
+                            <div id="vidas" class="vidas"></div>
                         </div>
                     </div>
+                </div>
 
                 <div class="barra-juego">
                     <div class="btn-izquierdos">
@@ -453,7 +452,7 @@
                         </button>
                     </div>
                 </div>
-                </div>
+                
 
                 <!-- Modal compartir -->
                 <div class="modal" id="modalCompartir">
@@ -558,30 +557,19 @@
                         ¿Hasta qué puntaje llegás antes de quedarte sin corazones? ¡Demostrá tu ritmo y superá tu récord!
                     </p>
 
-                    <div class="video">
-                        <div class="video-imagen">
-                            <img src="img/runner/instruccionesRunner.jpg" alt="Spider-Man Peg Solitaire">
+                    <div class="tutorial">
+						<div class="tutorial-imagen">
+							<img src="img/runner/instruccionesRunner.jpg" alt="Instrucciones de Runner">
 
-                            <div class="video-overlay">
-                                <i class="fa-solid fa-play"></i>
-                                <span>Ver tutorial</span>
-                            </div>
-                        </div>
-                    </div>
+							<div class="tutorial-overlay">
+								<i class="fa-solid fa-circle-info"></i>
+								<span>Ver instrucciones</span>
+							</div>
+						</div>
+					</div>
                     
                 </section>
-
-                    <!-- Modal de imagen instrucciones -->
-                    <div id="modalImagen" class="modal">
-                        <div class="modal-imagen-contenido">
-                            <button id="cerrarModalImagen" class="cerrar-modal">
-                                &times;
-                            </button>
-
-                            <img src="img/runner/instruccionesRunner.jpg" alt="Instrucciones completas">
-                        </div>
-                    </div>
-
+                
                 <hr>
 
                 <section class="comentarios" id="comentarios">
@@ -679,6 +667,15 @@
             <i class="fa-solid fa-angles-up"></i>
         </a>
     </div>
+    <div class="modal-imagen" id="modalImagen">
+
+		    <button id="cerrarModalImagen">
+		        <i class="fa-solid fa-xmark"></i>
+		    </button>
+
+		    <img id="imagenAmpliada" src="" alt="">
+
+	</div>
 
     <!-- Footer -->
     <footer class="footer">

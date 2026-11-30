@@ -382,7 +382,7 @@ class pegController {
 		let totalMoves = 0;
 
 		for (const peg of this.pegs) {
-		    totalMoves += this.board.getValidMoves(peg.col, peg.row, [], []).length;
+		    totalMoves += this.board.getValidMoves(peg.col, peg.row, [], [], this.allowsMultiJump()).length;
     	}
 
 	    return totalMoves;
