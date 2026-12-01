@@ -23,5 +23,4 @@ class Peg {
         this.x = this.originalX;
         this.y = this.originalY;
     }
-
 }

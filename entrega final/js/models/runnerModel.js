@@ -80,20 +80,18 @@ class runnerModel {
     }
 
     obtenerHitboxPato() {
-        const escala = this.tiempoHechizo > 0 ? 0.65 : 1;
-        const w = (this.pato.ancho - 150) * escala;
-        const h = (this.pato.alto - 150) * escala;
+		const escala = this.tiempoHechizo > 0 ? 0.65 : 1;
 
-        const centroX = this.pato.x + 75 + (this.pato.ancho - 150) / 2;
-        const centroY = this.pato.y + 75 + (this.pato.alto - 150) / 2;
+		const w = (this.pato.ancho - 150) * escala;
+		const h = (this.pato.alto - 150) * escala;
 
-        return {
-            x: centroX - w / 2,
-            y: centroY - h / 2,
-            w,
-            h
-        };
-    }
+		return {
+		    x: this.pato.x + (this.pato.ancho - w) / 2,
+		    y: this.pato.y + (this.pato.alto - h) / 2,
+		    w,
+		    h
+		};
+	}
 
     recibirDanio(rebote = false) {
 		if (this.pato.tiempoInvulnerable > 0) {
@@ -261,6 +259,7 @@ class runnerModel {
         let tipo = 'moneda';
         if (r >= 0.55 && r < 0.75) tipo = 'mosca';
         else if (r >= 0.75) tipo = 'hechizo';
+        
         const datos = CONFIG_ITEMS[tipo];
 
         const espaciosLibres = [];

@@ -54,10 +54,8 @@ class Board {
             const midR = row + dir.midR;
             const midC = col + dir.midC;
 
-            if (targetR >= 0 && targetR < 7 && targetC >= 0 && targetC < 7 &&
-                midR >= 0 && midR < 7 && midC >= 0 && midC < 7 &&
-                this.grid[targetR][targetC] === 0 && this.grid[midR][midC] === 1 &&
-                !this.isVisited(posicionesVisitadas, targetC, targetR)) {                
+            if (targetR >= 0 && targetR < 7 && targetC >= 0 && targetC < 7 && midR >= 0 && midR < 7 && midC >= 0 && midC < 7 &&
+                this.grid[targetR][targetC] === 0 && this.grid[midR][midC] === 1 && !this.isVisited(posicionesVisitadas, targetC, targetR)){                
 
                 const currentMove={
                     toRow: targetR,

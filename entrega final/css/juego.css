@@ -456,8 +456,7 @@ button{
     margin: 0;
 }
 
-/* PANTALLA COMPLETA RUNNER */
-
+/* PANTALLA COMPLETA */
 #contenedorJuegoCompleto:fullscreen {
     width: 100vw;
     height: 100dvh;
@@ -467,12 +466,12 @@ button{
     align-items: center;
     justify-content: center;
     padding: 0;
+    margin: 0;
     overflow: hidden;
     box-sizing: border-box;
 }
 
 /* CONTENEDOR DEL JUEGO */
-
 #contenedorJuegoCompleto:fullscreen .pantallaJuego {
     display: flex !important;
     width: 100%;
@@ -481,36 +480,31 @@ button{
     justify-content: center;
     align-items: center;
     overflow: hidden;
+    margin: 0;
 }
 
-/* ESCALAR RUNNER */
-
-#contenedorJuegoCompleto:fullscreen #juego {
+/* ESCALAR JUEGOS DE BASE 900x500 (Runner, Blocka, Peg o .juego-escalable) */
+#contenedorJuegoCompleto:fullscreen .pantallaJuego :is(#juego, #canvasBlocka, #canvasJuego) {
     width: 900px;
     height: 500px;
-    margin: 0;
+    margin: 0 !important;
     flex-shrink: 0;
-    transform: scale(min(
-        calc(100vw / 900px),
-        calc((100dvh - 60px) / 500px)
-    ));
+    transform: scale(min(calc(100vw / 900px), calc((100dvh - 60px) / 500px)));
     transform-origin: center;
 }
-
 /* BARRA DEL JUEGO */
-
 #contenedorJuegoCompleto:fullscreen .barra-juego {
     width: 100%;
     flex-shrink: 0;
 }
 
 /* TOOLTIP */
-
 #contenedorJuegoCompleto:fullscreen #botonPantallaCompleta[data-tooltip="Achicar pantalla"]::after {
     right: 0;
     left: auto;
     transform: translateX(-20px);
 }
+
 /*descripcion*/
 .descripcion {
     margin-top: 40px;

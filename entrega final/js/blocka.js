@@ -27,6 +27,7 @@ function iniciarBlocka(imagenesCargadas) {
         iconosListos = true;
     })
 
+	//transforma las coordenadas del mouse en coordenadas internas del canvas
     function obtenerCoordenadas(event) {
         const rect = canvas.getBoundingClientRect();
         return {
@@ -37,10 +38,9 @@ function iniciarBlocka(imagenesCargadas) {
 
     function dibujarFondo() {
 		for (let y = 0; y < canvas.height; y++) {
-		    const t = y / (canvas.height - 1);
-		    const g = 255 * t;
+		    const t = y / (canvas.height - 1);  /*proporción de altura se recorrió*/
 
-		    ctx.fillStyle = `rgb(${57 * t}, ${g}, ${120 * t})`;
+		    ctx.fillStyle = `rgb(${57 * t}, ${255 * t}, ${120 * t})`;
 		    ctx.fillRect(0, y, canvas.width, 1);
 		}
 	}
@@ -65,6 +65,7 @@ function iniciarBlocka(imagenesCargadas) {
     }
 
     function dibujarBoton(texto, x, y, ancho, alto, seleccionado = true, tamano = 16, icono = null, colorBorde = null) {
+        
         dibujarRectanguloRedondeado(x, y, ancho, alto, 12, seleccionado ? "#39FF78" : "#17251B");
 
         ctx.strokeStyle = colorBorde || (seleccionado ? "#72FFA0" : "#31583C");
@@ -113,6 +114,7 @@ function iniciarBlocka(imagenesCargadas) {
     }
 
     function dibujarTarjeta(x, y, ancho, alto, activa = false) {
+    
         dibujarRectanguloRedondeado(x, y, ancho, alto, 14,activa ? "#183522" : "#111B14");
 
         ctx.strokeStyle = activa ? "#39FF78" : "#294331";
@@ -122,7 +124,9 @@ function iniciarBlocka(imagenesCargadas) {
         ctx.stroke();
     }
 
+	//para que las imagenes no queden estiradas
     function dibujarImagenProporcional(imagen, x, y, anchoMaximo, altoMaximo) {
+    
         const proporcion = Math.min(anchoMaximo / imagen.naturalWidth, altoMaximo / imagen.naturalHeight);
 
         const ancho = imagen.naturalWidth * proporcion;
@@ -146,6 +150,7 @@ function iniciarBlocka(imagenesCargadas) {
     }
 
     function aplicarFiltroPixel(ctxPieza, ancho, alto, filtro) {
+    
         const imageData = ctxPieza.getImageData(0, 0, ancho, alto);
         const data = imageData.data;
 
@@ -226,15 +231,15 @@ function iniciarBlocka(imagenesCargadas) {
         const altoImagen = imagen.naturalHeight;
         const proporcionImagen = anchoImagen / altoImagen;
 
-        let sx = 0;
-        let sy = 0;
-        let anchoRecorte = anchoImagen;
-        let altoRecorte = altoImagen;
+        let sx = 0; //desde donde empieza el recorte X
+        let sy = 0; // desde donde empieza el recorte Y
+        let anchoRecorte = anchoImagen; //ancho de la zona que vamos a conservar.
+        let altoRecorte = altoImagen; //alto de la zona que vamos a conservar.
 
-        if (proporcionImagen > proporcion) {
+        if (proporcionImagen > proporcion) { //si sobra ancho
             anchoRecorte = altoImagen * proporcion;
             sx = (anchoImagen - anchoRecorte) / 2;
-        } else {
+        } else { //si sobra altura
             altoRecorte = anchoImagen / proporcion;
             sy = (altoImagen - altoRecorte) / 2;
         }
@@ -253,12 +258,12 @@ function iniciarBlocka(imagenesCargadas) {
 
             const contextoPieza = canvasPieza.getContext("2d");
 
+			//calcula dónde está el fragmento en la imagen original
             const xOrigen = sx + pieza.columna * anchoOrigen;
             const yOrigen = sy + pieza.fila * altoOrigen;
 
             contextoPieza.drawImage(imagen, xOrigen, yOrigen, anchoOrigen, altoOrigen, 0, 0, ladoPieza, ladoPieza);
 
-            // Aplicamos el filtro recorriendo todos los píxeles.
             aplicarFiltroPixel(contextoPieza, ladoPieza, ladoPieza, pieza.filtro);
 
             pieza.imagenFiltrada = canvasPieza;
@@ -340,178 +345,176 @@ function iniciarBlocka(imagenesCargadas) {
         };
     }
 
-function mostrarSeleccion() {
-        clearTimeout(animacion);
-        clearInterval(temporizador);
+	function mostrarSeleccion() {
+		    clearTimeout(animacion);
+		    clearInterval(temporizador);
 
-        temporizador = null;
-        animacion = null;
-        juegoTerminado = true;
-        canvas.onclick = null;
-        canvas.oncontextmenu = event => event.preventDefault();
+		    temporizador = null;
+		    animacion = null;
+		    juegoTerminado = true;
+		    canvas.onclick = null;
+		    canvas.oncontextmenu = event => event.preventDefault();
 
-        const imagenesDisponibles = [];
-        for (let i = 0; i < imagenesCargadas.length; i++) {
-            const img = imagenesCargadas[i];
-            if (i !== imagenAnterior && img && img.complete && img.naturalWidth > 0) {
-                imagenesDisponibles.push(i);
-            }
-        }
+		    const imagenesDisponibles = [];
+		    for (let i = 0; i < imagenesCargadas.length; i++) {
+		        const img = imagenesCargadas[i];
+		        if (i !== imagenAnterior && img && img.complete && img.naturalWidth > 0) {
+		            imagenesDisponibles.push(i);
+		        }
+		    }
 
-        if (imagenesDisponibles.length === 0) {
-            dibujarFondo();
-            ctx.fillStyle = "#FFFFFF";
-            ctx.textAlign = "center";
-            ctx.font = "22px 'Asap Condensed'";
-            ctx.fillText("No se pudieron cargar las imágenes.", canvas.width / 2, canvas.height / 2);
-            return;
-        }
+		    if (imagenesDisponibles.length === 0) {
+		        dibujarFondo();
+		        ctx.fillStyle = "#FFFFFF";
+		        ctx.textAlign = "center";
+		        ctx.font = "22px 'Asap Condensed'";
+		        ctx.fillText("No se pudieron cargar las imágenes.", canvas.width / 2, canvas.height / 2);
+		        return;
+		    }
 
-        const imagenFinal = imagenesDisponibles[Math.floor(Math.random() * imagenesDisponibles.length)];
-        const totalPasos = 14;
-        const delayMs = 230;
-        let paso = 0;
-        let indiceActual = 0;
+		    const imagenFinal = imagenesDisponibles[Math.floor(Math.random() * imagenesDisponibles.length)];
+		    const totalPasos = 14;
+		    const delayMs = 230;
+		    let paso = 0;
+		    let indiceActual = 0;
 
-        function dibujarEstado(indice, progreso, elegida = false) {
-            dibujarFondo();
-            dibujarEncabezado(elegida ? "¡IMAGEN ELEGIDA!" : "ELIGIENDO IMAGEN");
+		    function dibujarEstado(indice, progreso, elegida = false) {
+		        dibujarFondo();
+		        dibujarEncabezado(elegida ? "¡IMAGEN ELEGIDA!" : "ELIGIENDO IMAGEN");
 
-            const escala = elegida ? 1.05 : 1;
-            const ancho = 360 * escala;
-            const alto = 230 * escala;
-            const x = (canvas.width - ancho) / 2;
-            const y = 240 - alto / 2;
+		        const escala = elegida ? 1.05 : 1;
+		        const ancho = 360 * escala;
+		        const alto = 230 * escala;
+		        const x = (canvas.width - ancho) / 2;
+		        const y = 240 - alto / 2;
 
-            if (elegida) {
-                ctx.save();
-                ctx.shadowColor = "#39FF78";
-                ctx.shadowBlur = 26;
-                ctx.strokeStyle = "#72FFA0";
-                ctx.lineWidth = 4;
-                ctx.beginPath();
-                ctx.roundRect(x - 12, y - 12, ancho + 24, alto + 24, 18);
-                ctx.stroke();
-                ctx.restore();
-            }
+		        if (elegida) {
+		            ctx.save();
+		            ctx.shadowColor = "#39FF78";
+		            ctx.shadowBlur = 26;
+		            ctx.strokeStyle = "#72FFA0";
+		            ctx.lineWidth = 4;
+		            ctx.beginPath();
+		            ctx.roundRect(x - 12, y - 12, ancho + 24, alto + 24, 18);
+		            ctx.stroke();
+		            ctx.restore();
+		        }
 
-            dibujarTarjeta(x - 10, y - 10, ancho + 20, alto + 20, elegida);
+		        dibujarTarjeta(x - 10, y - 10, ancho + 20, alto + 20, elegida);
 
-            const imagen = imagenesCargadas[indice];
-            if (imagen && imagen.complete && imagen.naturalWidth > 0) {
-                ctx.save();
-                ctx.beginPath();
-                ctx.roundRect(x, y, ancho, alto, 12);
-                ctx.clip();
-                dibujarImagenProporcional(imagen, x, y, ancho, alto);
-                ctx.restore();
-            }
+		        const imagen = imagenesCargadas[indice];
+		        if (imagen && imagen.complete && imagen.naturalWidth > 0) {
+		            ctx.save();
+		            ctx.beginPath();
+		            ctx.roundRect(x, y, ancho, alto, 12);
+		            ctx.clip();
+		            dibujarImagenProporcional(imagen, x, y, ancho, alto);
+		            ctx.restore();
+		        }
 
-            const barraAncho = 340;
-            const barraAlto = 14;
-            const barraX = (canvas.width - barraAncho) / 2;
-            const barraY = 395;
+		        const barraAncho = 340;
+		        const barraAlto = 14;
+		        const barraX = (canvas.width - barraAncho) / 2;
+		        const barraY = 395;
 
-            dibujarRectanguloRedondeado(barraX, barraY, barraAncho, barraAlto, 7, "#111B14");
-            dibujarRectanguloRedondeado(barraX, barraY, Math.max(14, barraAncho * progreso), barraAlto, 7, "#39FF78");
-            
-            ctx.strokeStyle = "#000000";
-            ctx.lineWidth = 1.5;
-            ctx.beginPath();
-            ctx.roundRect(barraX, barraY, barraAncho, barraAlto, 7);
-            ctx.stroke();
+		        dibujarRectanguloRedondeado(barraX, barraY, barraAncho, barraAlto, 7, "#111B14");
+		        dibujarRectanguloRedondeado(barraX, barraY, Math.max(14, barraAncho * progreso), barraAlto, 7, "#39FF78");
+		        
+		        ctx.strokeStyle = "#000000";
+		        ctx.lineWidth = 1.5;
+		        ctx.beginPath();
+		        ctx.roundRect(barraX, barraY, barraAncho, barraAlto, 7);
+		        ctx.stroke();
 
-            ctx.textAlign = "center";
-            ctx.fillStyle = elegida ? "#72FFA0" : "#E6F3E9";
-            ctx.font = "bold 15px Orbitron";
-            ctx.fillText("CARGANDO... ", canvas.width / 2, 435);
-        }
+		        ctx.textAlign = "center";
+		        ctx.fillStyle = elegida ? "#72FFA0" : "#E6F3E9";
+		        ctx.font = "bold 15px Orbitron";
+		        ctx.fillText("CARGANDO... ", canvas.width / 2, 435);
+		    }
 
-        function avanzar() {
-            paso++;
+		    function avanzar() {
+		        paso++;
 
-            if (paso < totalPasos) {
-                indiceActual = (indiceActual + 1) % imagenesCargadas.length;
-                dibujarEstado(indiceActual, paso / totalPasos, false);
-                animacion = setTimeout(avanzar, delayMs);
-                return;
-            }
+		        if (paso < totalPasos) {
+		            indiceActual = (indiceActual + 1) % imagenesCargadas.length;
+		            dibujarEstado(indiceActual, paso / totalPasos, false);
+		            animacion = setTimeout(avanzar, delayMs);
+		            return;
+		        }
 
-            imagenSeleccionada = imagenFinal;
-            imagenAnterior = imagenFinal;
-            dibujarEstado(imagenFinal, 1, true);
+		        imagenSeleccionada = imagenFinal;
+		        imagenAnterior = imagenFinal;
+		        dibujarEstado(imagenFinal, 1, true);
 
-            animacion = setTimeout(() => {
-                piezas = [];
-                mostrarSeleccionCantidad();
-            }, 900);
-        }
+		        animacion = setTimeout(() => {
+		            piezas = [];
+		            mostrarSeleccionCantidad();
+		        }, 900);
+		    }
 
-        avanzar();
-    }
+		    avanzar();
+		}
 
-    function mostrarSeleccionNivel() {
-        clearInterval(temporizador);
-        clearTimeout(animacion);
+		function mostrarSeleccionNivel() {
+		    clearInterval(temporizador);
+		    clearTimeout(animacion);
 
-        temporizador = null;
-        animacion = null;
-        juegoTerminado = true;
+		    temporizador = null;
+		    animacion = null;
+		    juegoTerminado = true;
 
-        dibujarFondo();
-        dibujarEncabezado("ELEGÍ UN NIVEL", "Superá cada desafío para desbloquear el siguiente");
+		    dibujarFondo();
+		    dibujarEncabezado("ELEGÍ UN NIVEL", "Superá cada desafío para desbloquear el siguiente");
 
-        const niveles = [
-            { numero: 1, x: 90, y: 120 },
-            { numero: 2, x: 350, y: 120 },
-            { numero: 3, x: 610, y: 120 },
-            { numero: 4, x: 90, y: 300 },
-            { numero: 5, x: 350, y: 300 },
-            { numero: 6, x: 610, y: 300 }
-        ];
+		    const niveles = [
+		        { numero: 1, x: 90, y: 120 },
+		        { numero: 2, x: 350, y: 120 },
+		        { numero: 3, x: 610, y: 120 },
+		        { numero: 4, x: 90, y: 300 },
+		        { numero: 5, x: 350, y: 300 },
+		        { numero: 6, x: 610, y: 300 }
+		    ];
 
-        niveles.forEach(opcion => {
-            const desbloqueado = opcion.numero <= nivelesDesbloqueados;
+		    niveles.forEach(opcion => {
+		        const desbloqueado = opcion.numero <= nivelesDesbloqueados;
 
-            dibujarTarjeta(opcion.x, opcion.y, 200, 130, desbloqueado);
+		        dibujarTarjeta(opcion.x, opcion.y, 200, 130, desbloqueado);
 
-            ctx.textAlign = "center";
-            ctx.fillStyle = desbloqueado ? "#39FF78" : "#758078";
-            ctx.font = "bold 22px Orbitron";
-            ctx.fillText("NIVEL " + opcion.numero,opcion.x + 100,opcion.y + 42);
+		        ctx.textAlign = "center";
+		        ctx.fillStyle = desbloqueado ? "#39FF78" : "#758078";
+		        ctx.font = "bold 22px Orbitron";
+		        ctx.fillText("NIVEL " + opcion.numero,opcion.x + 100,opcion.y + 42);
 
-            if (desbloqueado) {
-                if (records[opcion.numero] !== undefined) {
-                    ctx.fillStyle = "#91FFA9";
-                    ctx.font = "14px 'Asap Condensed'";
-                    ctx.fillText("Récord: " + records[opcion.numero] + " s", opcion.x + 100, opcion.y + 105);
-                }
-            } else {
-                dibujarIcono("\uf023",opcion.x + 100, opcion.y + 68, 24, "#758078");
+		        if (desbloqueado) {
+		            if (records[opcion.numero] !== undefined) {
+		                ctx.fillStyle = "#91FFA9";
+		                ctx.font = "14px 'Asap Condensed'";
+		                ctx.fillText("Récord: " + records[opcion.numero] + " s", opcion.x + 100, opcion.y + 105);
+		            }
+		        } else {
+		            dibujarIcono("\uf023",opcion.x + 100, opcion.y + 68, 24, "#758078");
 
-                ctx.fillStyle = "#8A938D";
-                ctx.font = "14px 'Asap Condensed'";
-                ctx.fillText("BLOQUEADO",opcion.x + 100, opcion.y + 100);
-            }
-        });
+		            ctx.fillStyle = "#8A938D";
+		            ctx.font = "14px 'Asap Condensed'";
+		            ctx.fillText("BLOQUEADO",opcion.x + 100, opcion.y + 100);
+		        }
+		    });
 
-        canvas.onclick = event => {
-            const { x, y } = obtenerCoordenadas(event);
+		    canvas.onclick = event => {
+		        const { x, y } = obtenerCoordenadas(event);
 
-            for (const opcion of niveles) {
-                if (x >= opcion.x && x <= opcion.x + 200 &&
-                    y >= opcion.y && y <= opcion.y + 130
-                ) {
-                    if (opcion.numero > nivelesDesbloqueados) return;
+		        for (const opcion of niveles) {
+		            if (x >= opcion.x && x <= opcion.x + 200 && y >= opcion.y && y <= opcion.y + 130) {
+		                if (opcion.numero > nivelesDesbloqueados) return;
 
-                    nivel = opcion.numero;
-                    mostrarSeleccion();
-                    return;
-                }
-            }
-        };
+		                nivel = opcion.numero;
+		                mostrarSeleccion();
+		                return;
+		            }
+		        }
+		    };
 
-        canvas.oncontextmenu = event => event.preventDefault();
+		    canvas.oncontextmenu = event => event.preventDefault();
     }
 
     function mostrarSeleccionCantidad() {
@@ -551,9 +554,7 @@ function mostrarSeleccion() {
             const { x, y } = obtenerCoordenadas(event);
 
             // Comprobar si se hizo clic en COMENZAR
-            if (x >= botonX && x <= botonX + botonAncho &&
-                y >= botonY && y <= botonY + botonAlto
-            ) {
+            if (x >= botonX && x <= botonX + botonAncho && y >= botonY && y <= botonY + botonAlto) {
                 try {
                     iniciarPuzzle();
                 } catch (error) {
@@ -831,6 +832,7 @@ function mostrarSeleccion() {
     function verificarPuzzle() {
         return piezas.every(pieza => pieza.rotacion === 0);
     }
+    
     function mostrarImagenOriginalEnTablero() {
         const imagen = imagenesCargadas[imagenSeleccionada];
         if (!imagen || !imagen.complete || imagen.naturalWidth === 0) return;
@@ -1027,9 +1029,7 @@ function mostrarSeleccion() {
         canvas.onclick = event => {
             const { x, y } = obtenerCoordenadas(event);
 
-            if (x >= 300 && x <= 600 &&
-                y >= 305 && y <= 360
-            ) {
+            if (x >= 300 && x <= 600 && y >= 305 && y <= 360) {
                 mostrarSeleccionNivel();
             } else if (x >= 300 && x <= 600 &&
                 y >= 375 && y <= 425

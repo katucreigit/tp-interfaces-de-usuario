@@ -118,9 +118,9 @@ class pegController {
 	    const rect = this.view.canvas.getBoundingClientRect();
 
 	    return {
-		x: (e.clientX - rect.left) * (this.view.canvas.width / rect.width),
-		y: (e.clientY - rect.top) * (this.view.canvas.height / rect.height)
-	    };
+			x: (e.clientX - rect.left) * (this.view.canvas.width / rect.width),
+			y: (e.clientY - rect.top) * (this.view.canvas.height / rect.height)
+		};
 	}
 	//se ejecuta cuando el jugador presiona el botón del mouse sobre el canvas
 	handleMouseDown(e) {
@@ -133,6 +133,7 @@ class pegController {
 				const btnX = (this.view.canvas.width - btnWidth) / 2;
 				const btnY = 280;
 
+				//comprueba si se toco comenzar
 				if (coords.x >= btnX && coords.x <= btnX + btnWidth &&
 					coords.y >= btnY && coords.y <= btnY + btnHeight) {
 					this.selectingMode = true;
@@ -164,6 +165,7 @@ class pegController {
 				const optY = 370;
 				const radius = 35;
 
+				//se elije ficha 1
 				if (Math.hypot(coords.x - opt1X, coords.y - optY) <= radius) {
 					this.selectedSpriteIndex = 0;
 					this.spriteImg = this.sprites[0];
@@ -171,6 +173,7 @@ class pegController {
 					this.selectingBoard = true;
 					return;
 				}
+				//se elije ficha 2
 				if (Math.hypot(coords.x - opt2X, coords.y - optY) <= radius) {
 					this.selectedSpriteIndex = 1;
 					this.spriteImg = this.sprites[1];
@@ -185,14 +188,12 @@ class pegController {
 				const crossBtnY = 320;
 				const diamondBtnY = 378;
 
-				if (coords.x >= btnX && coords.x <= btnX + btnWidth &&
-					coords.y >= crossBtnY && coords.y <= crossBtnY + btnHeight) {
+				if (coords.x >= btnX && coords.x <= btnX + btnWidth && coords.y >= crossBtnY && coords.y <= crossBtnY + btnHeight) {
 					this.boardType = 'cross';
 					this.initGame();
 					return;
 				}
-				if (coords.x >= btnX && coords.x <= btnX + btnWidth &&
-					coords.y >= diamondBtnY && coords.y <= diamondBtnY + btnHeight) {
+				if (coords.x >= btnX && coords.x <= btnX + btnWidth && coords.y >= diamondBtnY && coords.y <= diamondBtnY + btnHeight) {
 					this.boardType = 'diamond';
 					this.initGame();
 					return;
@@ -205,18 +206,14 @@ class pegController {
 		const botonX = this.view.canvas.width - 193;
 		const botonY = 15;
 
-		if (coords.x >= botonX && coords.x <= botonX + 185 &&
-			coords.y >= botonY && coords.y <= botonY + 48) {
-
+		if (coords.x >= botonX && coords.x <= botonX + 185 && coords.y >= botonY && coords.y <= botonY + 48) {
 			this.restartGame();
 			return;
 		}
 
 		// Botón para volver al inicio
 		const inicioY = 72;
-		if (coords.x >= botonX && coords.x <= botonX + 185 &&
-			coords.y >= inicioY && coords.y <= inicioY + 48) {
-
+		if (coords.x >= botonX && coords.x <= botonX + 185 && coords.y >= inicioY && coords.y <= inicioY + 48) {
 			this.returnToMenu();
 			return;
 		}
@@ -242,13 +239,7 @@ class pegController {
 				this.selectedPeg = this.pegs[i];
 				this.selectedPeg.isDragging = true;
 
-				const validMoves = this.board.getValidMoves(
-					this.selectedPeg.col,
-					this.selectedPeg.row,
-					[],
-					[],
-					this.allowsMultiJump()
-				);
+				const validMoves = this.board.getValidMoves(this.selectedPeg.col, this.selectedPeg.row, [], [], this.allowsMultiJump());
 
 				this.currentValidMoves = validMoves;
 
@@ -316,6 +307,8 @@ class pegController {
 
 		this.checkGameStatus();
 	}
+	
+	//convierte la posición de una casilla de la matriz del tablero en coordenadas de píxeles del canvas
 	getPixelCoords(row, col) {
 		return {
 		    x: this.offsetX + col * this.cellSize + this.cellSize / 2,
@@ -387,7 +380,7 @@ class pegController {
 
 	    return totalMoves;
     }
-	//
+	//actualiza el tiempo, dibuja todos los elementos en el canvas y mantiene el juego funcionando continuamente
 	loop(ahora) {
 		if (this.gameStarted && !this.gameOver) {
 		    if (!this.inicio) {

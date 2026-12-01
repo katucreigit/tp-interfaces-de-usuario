@@ -372,26 +372,26 @@
 
         <div class="contenido">
             <section class="principal">
-                <div class="pantalla-carga" id="pantallaCargaJuego">
-                    <img src="img/peg-solitarie.png" alt="Imagen del juego">
-
-                    <div class="loading">
-                        <div class="contenedor-carga">
-                            <span id="gamePorcentaje">0%</span>
-
-                            <div class="barra">
-                                <div class="game-progreso"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
                 <div id="contenedorJuegoCompleto">
-                <div id="pantallaJuego" style="display: none;">
-    <canvas id="canvasJuego" width="900" height="500"></canvas>
-</div>
+				<div class="pantalla-carga" id="pantallaCargaJuego">
+					<img src="img/peg-solitarie.png" alt="Imagen del juego">
 
-                <div class="barra-juego">
+					<div class="loading">
+						<div class="contenedor-carga">
+						    <span id="gamePorcentaje">0%</span>
+
+						    <div class="barra">
+						        <div class="game-progreso"></div>
+						    </div>
+						</div>
+					</div>
+				</div>
+
+				<div class="pantallaJuego" id="pantallaJuego">
+					<canvas id="canvasJuego" width="900" height="500"></canvas>
+				</div>
+
+				<div class="barra-juego">
                     <div class="btn-izquierdos">
                         <button class="btn-barra tooltip-acento" data-tooltip="Instrucciones" id="abrirInstrucciones">
                             <i class="fa-solid fa-clipboard-question"></i>
@@ -422,7 +422,7 @@
                         </button>
                     </div>
                 </div>
-
+			</div>
                 <!-- Modal compartir -->
                 <div class="modal" id="modalCompartir">
                     <div class="modal-compartir">

@@ -747,7 +747,7 @@ header {
     align-items: center;
 }
 
-.icono, .icono a{
+.icono{
     width: 40px;
     height: 40px;
     border-radius: 50%;
@@ -756,7 +756,15 @@ header {
     display: flex;
     align-items: center;
     justify-content: center;
-     text-decoration: none;
+}
+.icono > a {
+    color: #040F1C;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
 }
 
 .iconos i {
