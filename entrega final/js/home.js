@@ -12,31 +12,31 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (barra) {
-        let progresoMain = 0;
+		let progresoMain = 0;
 
-        const intervaloCarga = setInterval(() => {
-            progresoMain += 20;
-            barra.style.width = progresoMain + "%";
+		const intervaloCarga = setInterval(() => {
+		    progresoMain = Math.min(100, progresoMain + 20);
+		    barra.style.width = `${progresoMain}%`;
 
-            if (porcentaje) {
-                porcentaje.textContent = progresoMain + "%";
-            }
+		    if (porcentaje) {
+		        porcentaje.textContent = `${progresoMain}%`;
+		    }
 
-            if (progresoMain >= 100) {
-                clearInterval(intervaloCarga);
-                pantallaCarga.classList.add("finalizando");
+		    if (progresoMain >= 100) {
+		        clearInterval(intervaloCarga);
 
-                setTimeout(() => {
-                    pantallaCarga.classList.add("salir");
-                }, 700);
+		        if (pantallaCarga) {
+		            pantallaCarga.classList.add("finalizando");
+		            setTimeout(() => pantallaCarga.classList.add("salir"), 700);
+		            setTimeout(() => {
+		                pantallaCarga.style.display = "none";
+		            }, 1500);
+		        }
+		    }
+		}, 1000);
+	}
 
-                setTimeout(() => {
-                    pantallaCarga.style.display = "none";
-                }, 1500);
-            }
-        }, 1000);
-    }
-
+	//menu lateral
     const botonMenu = document.querySelector(".menu");
     const menuLateral = document.querySelector("#menuLateral");
 
@@ -44,17 +44,18 @@ document.addEventListener("DOMContentLoaded", () => {
         const iconoMenu = botonMenu.querySelector("i");
 
         botonMenu.addEventListener("click", () => {
-	    menuLateral.classList.toggle("abierto");
+			menuLateral.classList.toggle("abierto");
 
-	    const abierto = menuLateral.classList.contains("abierto");
+			const abierto = menuLateral.classList.contains("abierto");
 
-	    if (iconoMenu) {
-		iconoMenu.classList.toggle("fa-bars-staggered", abierto);
-		iconoMenu.classList.toggle("fa-bars", !abierto);
-	    }
-	});
+			if (iconoMenu) {
+				iconoMenu.classList.toggle("fa-bars-staggered", abierto);
+				iconoMenu.classList.toggle("fa-bars", !abierto);
+			}
+		});
     }
 
+	//mas opciones
     const masOpciones = document.querySelector("#masOpciones");
     const menuMasOpciones = document.querySelector("#menuMasOpciones");
 
@@ -69,6 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+	//ver mas catergorias
     const verCategorias = document.querySelector("#verCategorias");
 	if (verCategorias) {
 		verCategorias.addEventListener("click", function(e) {
@@ -76,6 +78,8 @@ document.addEventListener("DOMContentLoaded", () => {
 		    menuLateral.classList.add("abierto");
 		});
 	}
+	
+	//modal compra
     const modalCompra = document.querySelector("#modalCompra");
     const modalImagen = document.querySelector("#modalImagen");
     const modalTitulo = document.querySelector("#modalTitulo");
@@ -120,10 +124,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 contenidoCompra.style.display = "block";
                 contenidoCompra.style.opacity = "1";
 
-                selectorPago.innerHTML = `
-                    Elegir método de pago
-                    <i class="fa-solid fa-chevron-down"></i>
-                `;
+                selectorPago.innerHTML = `Elegir método de pago <i class="fa-solid fa-chevron-down"></i>`;
             }, 3000);
         });
     });
@@ -160,9 +161,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         /* RECOMENDADAS */
-        const cardsRecomendadas = document.querySelectorAll(
-            ".recommended .card-recomendado"
-        );
+        const cardsRecomendadas = document.querySelectorAll(".recommended .card-recomendado");
 
         cardsRecomendadas.forEach((card, indice) => {
             let juego = juegos[indice % juegos.length];
@@ -173,21 +172,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 juego = {
                     name: "BLOCKA",
                     background_image: "img/blocka.jpg",
-                    description: "Reconstruí la imagen girando sus piezas."
                 };
             }
 
-            const esPegSolitaire =
-                card.classList.contains("peg-solitaire") ||
-                (card.classList.contains("peg") &&
-                    card.classList.contains("solitaire"));
+            const esPegSolitaire = card.classList.contains("peg-solitaire") || (card.classList.contains("peg") && card.classList.contains("solitaire"));
 
             if (esPegSolitaire) {
                 juego = {
                     name: "Peg Solitaire",
                     background_image: "img/peg-solitarie.png",
                     background_image_low_res: "img/peg-solitarie.png",
-                    description: "Juego clásico de estrategia y lógica."
                 };
             }
 
@@ -198,7 +192,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     name: "Quack Runner",
                     background_image: "img/runner/portada.jpg",
                     background_image_low_res: "img/runner/portada.jpg",
-                    description: "Esquivá troncos y moscas, juntá monedas y superá tu récord."
                 };
             }
 
@@ -286,20 +279,16 @@ document.addEventListener("DOMContentLoaded", () => {
                     name: "BLOCKA",
                     background_image: "img/blocka.jpg",
                     background_image_low_res: "img/blocka.jpg",
-                    description: "Reconstruí la imagen girando sus piezas."
                 };
             }
 
-            const esPegSolitaire = card.classList.contains("peg-solitaire") ||
-			      	             (card.classList.contains("peg") &&
-                				    card.classList.contains("solitaire"));
+            const esPegSolitaire = card.classList.contains("peg-solitaire") || (card.classList.contains("peg") &&card.classList.contains("solitaire"));
 
             if (esPegSolitaire) {
                 juego = {
                     name: "Peg Solitaire",
                     background_image: "img/peg-solitarie.png",
                     background_image_low_res: "img/peg-solitarie.png",
-                    description: "Juego clásico de estrategia y lógica."
                 };
             }
 
@@ -690,7 +679,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // 5. MENÚ DE AJUSTES
+    //MENÚ DE AJUSTES
     const botonAjustes = document.getElementById("boton-ajustes");
     const menuAjustes = document.querySelector(".menu-ajustes");
 
@@ -712,7 +701,7 @@ document.addEventListener("DOMContentLoaded", () => {
         );
     }
 
-    // 9. MODAL DE INGRESO
+    // MODAL DE INGRESO
     const modalIngreso = document.getElementById("modalIngreso");
     const modalContenido = document.getElementById("modal-contenido");
 
@@ -766,7 +755,7 @@ document.addEventListener("DOMContentLoaded", () => {
         );
     }
 
-    // 10. HEADER - LOGIN / LOGOUT
+    //HEADER - LOGIN / LOGOUT
     const btnIngresar =document.getElementById("btnIngresar");
     const perfilUsuario =document.getElementById("perfilUsuario");
     const cerrarSesion = document.getElementById("cerrarSesion");
@@ -867,11 +856,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
 
                 password.classList.remove("input-error");
-
                 repassword.classList.remove("input-error");
-
                 errorPassword.textContent = "";
-
                 btnCrearRegistro.classList.add("cargando");
 
                 grados = 0;
