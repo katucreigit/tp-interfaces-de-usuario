@@ -53,7 +53,10 @@ class runnerView {
         });
 
         if (this.pato) {
-            const escala = modelo.tiempoHechizo > 0 ? 0.65 : 1;
+            let escala = 1;
+            if (modelo.tiempoHechizo > 0) {
+                escala = 0.65;
+            }
             this.pato.style.transform = `translate(${modelo.pato.x}px, ${modelo.pato.y}px) rotate(${modelo.pato.rotacion}deg) scale(${escala})`;
         }
     }

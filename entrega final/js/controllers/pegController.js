@@ -165,7 +165,7 @@ class pegController {
 				const optY = 370;
 				const radius = 35;
 
-				//se elije ficha 1
+				//se elige ficha 1
 				if (Math.hypot(coords.x - opt1X, coords.y - optY) <= radius) {
 					this.selectedSpriteIndex = 0;
 					this.spriteImg = this.sprites[0];
@@ -173,7 +173,7 @@ class pegController {
 					this.selectingBoard = true;
 					return;
 				}
-				//se elije ficha 2
+				//se elige ficha 2
 				if (Math.hypot(coords.x - opt2X, coords.y - optY) <= radius) {
 					this.selectedSpriteIndex = 1;
 					this.spriteImg = this.sprites[1];
@@ -239,11 +239,9 @@ class pegController {
 				this.selectedPeg = this.pegs[i];
 				this.selectedPeg.isDragging = true;
 
-				const validMoves = this.board.getValidMoves(this.selectedPeg.col, this.selectedPeg.row, [], [], this.allowsMultiJump());
+				this.currentValidMoves = this.board.getValidMoves(this.selectedPeg.col, this.selectedPeg.row, [], [], this.allowsMultiJump());
 
-				this.currentValidMoves = validMoves;
-
-				this.hints = validMoves.map(m => {
+				this.hints = this.currentValidMoves.map(m => {
 					const pos = this.getPixelCoords(m.toRow, m.toCol);
 
 					return {
@@ -257,7 +255,7 @@ class pegController {
 		}
 	}
 		
-	//se ejecuta cuando el mouse se mueve
+	//hace que la ficha seleccionada siga al puntero del mouse mientras la estás arrastrando por el tablero
     handleMouseMove(e) {
     	if (this.selectedPeg && this.selectedPeg.isDragging) {
     	    const coords = this.getCanvasCoords(e);
@@ -266,7 +264,7 @@ class pegController {
 		    this.selectedPeg.y = coords.y;
 		}
 	}
-	//se ejecuta cuando soltamos el botón del mouse
+	//se ejecuta cuando soltas el botón del mouse y decide si el movimiento es válido o no
 	handleMouseUp(e) {
 	    if (!this.selectedPeg) return;
 

@@ -80,16 +80,20 @@ class runnerModel {
     }
 
     obtenerHitboxPato() {
-		const escala = this.tiempoHechizo > 0 ? 0.65 : 1;
+		let escala = 1;
+		if (this.tiempoHechizo > 0) {
+		    escala = 0.65;
+		}
 
-		const w = (this.pato.ancho - 150) * escala;
-		const h = (this.pato.alto - 150) * escala;
+		const margen = 150;
+		const w = (this.pato.ancho - margen) * escala;
+		const h = (this.pato.alto - margen) * escala;
 
 		return {
 		    x: this.pato.x + (this.pato.ancho - w) / 2,
 		    y: this.pato.y + (this.pato.alto - h) / 2,
-		    w,
-		    h
+		    w: w,
+		    h: h
 		};
 	}
 
@@ -146,10 +150,18 @@ class runnerModel {
         if (this.estado !== 'jugando') return;
 
         // descontar y actualizar tiempos
-        if (this.pato.tiempoChoqueVisual > 0) this.pato.tiempoChoqueVisual -= dt;
-        if (this.pato.tiempoInvulnerable > 0) this.pato.tiempoInvulnerable -= dt;
-        if (this.pato.tiempoBrilloMoneda > 0) this.pato.tiempoBrilloMoneda -= dt;
-        if (this.tiempoHechizo > 0) this.tiempoHechizo = Math.max(0, this.tiempoHechizo - dt);
+        if (this.pato.tiempoChoqueVisual > 0) {
+			this.pato.tiempoChoqueVisual = Math.max(0, this.pato.tiempoChoqueVisual - dt);
+		}
+		if (this.pato.tiempoInvulnerable > 0) {
+			this.pato.tiempoInvulnerable = Math.max(0, this.pato.tiempoInvulnerable - dt);
+		}
+		if (this.pato.tiempoBrilloMoneda > 0) {
+			this.pato.tiempoBrilloMoneda = Math.max(0, this.pato.tiempoBrilloMoneda - dt);
+		}
+		if (this.tiempoHechizo > 0) {
+			this.tiempoHechizo = Math.max(0, this.tiempoHechizo - dt);
+		}
         this.tiempoTranscurrido += dt;
 
         // fisica del pato: sube normal, y solo cae con menor gravedad cuando tiene el hechizo
@@ -216,6 +228,7 @@ class runnerModel {
             this.pato.rotacion = Math.min(35, (this.pato.velocidadY / 600) * 35);
         }
 
+		//limite del techo
         if (this.pato.y < 0) {
             this.pato.y = 0;
             this.pato.velocidadY = 0;
