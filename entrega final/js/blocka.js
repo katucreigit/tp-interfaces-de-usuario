@@ -139,9 +139,9 @@ function iniciarBlocka(imagenesCargadas) {
     }
 
     function obtenerFiltro(nivel) {
-        if (nivel === 1) return "blur";
+        if (nivel === 1) return "brillo";
         if (nivel === 2) return "gris";
-        if (nivel === 3) return "brillo";
+        if (nivel === 3) return "blur";
         if (nivel === 4) return "negativo";
 
         const filtros = ["blur","gris", "brillo", "negativo"];
@@ -154,28 +154,6 @@ function iniciarBlocka(imagenesCargadas) {
         const imageData = ctxPieza.getImageData(0, 0, ancho, alto);
         const data = imageData.data;
 
-        for (let y = 0; y < alto; y++) {
-            for (let x = 0; x < ancho; x++) {
-                const i = (x + y * ancho) * 4;
-
-                if (filtro === "gris") {
-                    const gris = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
-                    data[i] = gris;
-                    data[i + 1] = gris;
-                    data[i + 2] = gris;
-
-                } else if (filtro === "brillo") {
-                    data[i] = data[i] * 1.3;
-                    data[i + 1] = data[i + 1] * 1.3;
-                    data[i + 2] = data[i + 2] * 1.3;
-
-                } else if (filtro === "negativo") {
-                    data[i] = 255 - data[i];
-                    data[i + 1] = 255 - data[i + 1];
-                    data[i + 2] = 255 - data[i + 2];
-                }
-            }
-        }
         if (filtro === "blur") {
             const K = 2; //vecinos
             const origen = new Uint8ClampedArray(data); //color og
@@ -185,9 +163,9 @@ function iniciarBlocka(imagenesCargadas) {
                     for (let x = 0; x < ancho; x++) {
                         let r = 0, g = 0, b = 0, n = 0;
 
-                        for (let dy = -K; dy <= K; dy++) {
-                            for (let dx = -K; dx <= K; dx++) {
-                                const nx = x + dx;
+                        for (let dy = -K; dy <= K; dy++) { 
+                            for (let dx = -K; dx <= K; dx++) { //desplazamiento de los vecinos
+                                const nx = x + dx; //coordenada del vecino
                                 const ny = y + dy;
 
                                 if (nx < 0 || ny < 0 || nx >= ancho || ny >= alto) continue; //si es un vecino valido
@@ -201,6 +179,7 @@ function iniciarBlocka(imagenesCargadas) {
                         }
                         const i = (x + y * ancho) * 4;
 
+						//guarda el promedio en cada rgb
                         destino[i] = r / n;
                         destino[i + 1] = g / n;
                         destino[i + 2] = b / n;
@@ -210,67 +189,88 @@ function iniciarBlocka(imagenesCargadas) {
                 imageData.data.set(destino);
                 ctxPieza.putImageData(imageData, 0, 0);
                 return;
+            } else{
+            	for (let y = 0; y < alto; y++) {
+				    for (let x = 0; x < ancho; x++) {
+				        const i = (x + y * ancho) * 4;
+
+				        if (filtro === "gris") {
+				            const gris = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+				            data[i] = gris;
+				            data[i + 1] = gris;
+				            data[i + 2] = gris;
+
+				        } else if (filtro === "brillo") {
+				            data[i] = data[i] * 1.3;
+				            data[i + 1] = data[i + 1] * 1.3;
+				            data[i + 2] = data[i + 2] * 1.3;
+
+				        } else if (filtro === "negativo") {
+				            data[i] = 255 - data[i];
+				            data[i + 1] = 255 - data[i + 1];
+				            data[i + 2] = 255 - data[i + 2];
+				        }
+				    }
+				}
             }
         ctxPieza.putImageData(imageData, 0, 0);
     }
 
     function prepararImagenesFiltradas() {
-        const imagen = imagenesCargadas[imagenSeleccionada];
+		const imagen = imagenesCargadas[imagenSeleccionada];
+		if (!imagen || !imagen.complete || imagen.naturalWidth === 0) {
+		    return false;
+		}
 
-        if (!imagen || !imagen.complete || imagen.naturalWidth === 0) {
-            return false;
-        }
+		const filas = 2;
+		const columnas = cantidadPiezas / filas;
+		const ladoPieza = 150;
 
-        const columnas = cantidadPiezas / 2;
-        const filas = 2;
+		const anchoOrig = imagen.naturalWidth;
+		const altoOrig = imagen.naturalHeight;
+		const proporcionDeseada = columnas / filas;
+		const proporcionActual = anchoOrig / altoOrig;
 
-        const ladoPieza = 150;
-        const proporcion = columnas / filas;
+		let anchoRecorte;
+		let altoRecorte;
 
-        const anchoImagen = imagen.naturalWidth;
-        const altoImagen = imagen.naturalHeight;
-        const proporcionImagen = anchoImagen / altoImagen;
+		if (proporcionActual > proporcionDeseada) { //si la foto original es más ancha
+		    anchoRecorte = altoOrig * proporcionDeseada;
+		    altoRecorte = altoOrig;
+		} else { //si la foto original es más alta
+		    anchoRecorte = anchoOrig;
+		    altoRecorte = anchoOrig / proporcionDeseada;
+		}
 
-        let sx = 0; //desde donde empieza el recorte X
-        let sy = 0; // desde donde empieza el recorte Y
-        let anchoRecorte = anchoImagen; //ancho de la zona que vamos a conservar.
-        let altoRecorte = altoImagen; //alto de la zona que vamos a conservar.
+		//centran el recorte
+		const sx = (anchoOrig - anchoRecorte) / 2;
+		const sy = (altoOrig - altoRecorte) / 2;
 
-        if (proporcionImagen > proporcion) { //si sobra ancho
-            anchoRecorte = altoImagen * proporcion;
-            sx = (anchoImagen - anchoRecorte) / 2;
-        } else { //si sobra altura
-            altoRecorte = anchoImagen / proporcion;
-            sy = (altoImagen - altoRecorte) / 2;
-        }
-        recorteX = sx;
-        recorteY = sy;
-        recorteAncho = anchoRecorte;
-        recorteAlto = altoRecorte;
+		recorteX = sx;
+		recorteY = sy;
+		recorteAncho = anchoRecorte;
+		recorteAlto = altoRecorte;
 
-        const anchoOrigen = anchoRecorte / columnas;
-        const altoOrigen = altoRecorte / filas;
+		const anchoCelda = anchoRecorte / columnas;
+		const altoCelda = altoRecorte / filas;
 
-        for (const pieza of piezas) {
-            const canvasPieza = document.createElement("canvas");
-            canvasPieza.width = ladoPieza;
-            canvasPieza.height = ladoPieza;
+		for (const pieza of piezas) {
+		    const canvasPieza = document.createElement("canvas");
+		    canvasPieza.width = ladoPieza;
+		    canvasPieza.height = ladoPieza;
 
-            const contextoPieza = canvasPieza.getContext("2d");
+		    const ctxPieza = canvasPieza.getContext("2d");
+		    const xOrigen = sx + pieza.columna * anchoCelda;
+		    const yOrigen = sy + pieza.fila * altoCelda;
 
-			//calcula dónde está el fragmento en la imagen original
-            const xOrigen = sx + pieza.columna * anchoOrigen;
-            const yOrigen = sy + pieza.fila * altoOrigen;
+		    ctxPieza.drawImage(imagen, xOrigen, yOrigen, anchoCelda, altoCelda, 0, 0, ladoPieza, ladoPieza);
 
-            contextoPieza.drawImage(imagen, xOrigen, yOrigen, anchoOrigen, altoOrigen, 0, 0, ladoPieza, ladoPieza);
+		    aplicarFiltroPixel(ctxPieza, ladoPieza, ladoPieza, pieza.filtro);
+		    pieza.imagenFiltrada = canvasPieza;
+		}
 
-            aplicarFiltroPixel(contextoPieza, ladoPieza, ladoPieza, pieza.filtro);
-
-            pieza.imagenFiltrada = canvasPieza;
-        }
-
-        return true;
-    }
+		return true;
+	}
 
     function obtenerTiempoMaximo(nivel) {
         if (nivel === 4) return 45;
@@ -325,10 +325,6 @@ function iniciarBlocka(imagenesCargadas) {
         ctx.font = "23px 'Asap Condensed'";
         ctx.fillText("Reconstruí la imagen girando sus piezas",canvas.width / 2, 205);
 
-        ctx.fillStyle = "#91A999";
-        ctx.font = "16px 'Asap Condensed'";
-        ctx.fillText("Elegí un nivel, girá las piezas y completá el desafío", canvas.width / 2,235);
-
         dibujarBoton("COMENZAR", canvas.width / 2 - 120, 270, 240, 58, true, 20, "\uf04b");
 
         canvas.oncontextmenu = event => event.preventDefault();
@@ -336,9 +332,7 @@ function iniciarBlocka(imagenesCargadas) {
         canvas.onclick = event => {
             const { x, y } = obtenerCoordenadas(event);
 
-            if (x >= canvas.width / 2 - 120 && x <= canvas.width / 2 + 120 &&
-                y >= 270 && y <= 328
-            ) {
+            if (x >= canvas.width / 2 - 120 && x <= canvas.width / 2 + 120 && y >= 270 && y <= 328) {
                 tiempo = 0;
                 mostrarSeleccionNivel();
             }
@@ -372,7 +366,7 @@ function iniciarBlocka(imagenesCargadas) {
 		        return;
 		    }
 
-		    const imagenFinal = imagenesDisponibles[Math.floor(Math.random() * imagenesDisponibles.length)];
+		    const imagenFinal = imagenesDisponibles[Math.floor(Math.random() * imagenesDisponibles.length)]; //elige una imagen al azar
 		    const totalPasos = 14;
 		    const delayMs = 230;
 		    let paso = 0;
@@ -382,7 +376,7 @@ function iniciarBlocka(imagenesCargadas) {
 		        dibujarFondo();
 		        dibujarEncabezado(elegida ? "¡IMAGEN ELEGIDA!" : "ELIGIENDO IMAGEN");
 
-		        const escala = elegida ? 1.05 : 1;
+		        const escala = elegida ? 1.15 : 1;
 		        const ancho = 360 * escala;
 		        const alto = 230 * escala;
 		        const x = (canvas.width - ancho) / 2;
@@ -455,7 +449,7 @@ function iniciarBlocka(imagenesCargadas) {
 		    avanzar();
 		}
 
-		function mostrarSeleccionNivel() {
+	function mostrarSeleccionNivel() {
 		    clearInterval(temporizador);
 		    clearTimeout(animacion);
 
@@ -881,17 +875,7 @@ function iniciarBlocka(imagenesCargadas) {
             const xOrigen = recorteX + pieza.columna * anchoOrigen;
             const yOrigen = recorteY + pieza.fila * altoOrigen;
 
-            ctx.drawImage(
-                imagen,
-                xOrigen,
-                yOrigen,
-                anchoOrigen,
-                altoOrigen,
-                centroX - anchoPieza / 2,
-                centroY - altoPieza / 2,
-                anchoPieza,
-                altoPieza
-            );
+            ctx.drawImage(imagen, xOrigen, yOrigen, anchoOrigen, altoOrigen, centroX - anchoPieza / 2, centroY - altoPieza / 2, anchoPieza, altoPieza);
 
             ctx.strokeStyle = "#39FF78";
             ctx.lineWidth = 2;
@@ -989,9 +973,7 @@ function iniciarBlocka(imagenesCargadas) {
             const { x, y } = obtenerCoordenadas(event);
 
             for (const boton of botones) {
-                if (x >= boton.x && x <= boton.x + boton.ancho &&
-                    y >= 295 && y <= 340
-                ) {
+                if (x >= boton.x && x <= boton.x + boton.ancho && y >= 295 && y <= 340) {
                     boton.accion();
                     return;
                 }
@@ -1031,9 +1013,7 @@ function iniciarBlocka(imagenesCargadas) {
 
             if (x >= 300 && x <= 600 && y >= 305 && y <= 360) {
                 mostrarSeleccionNivel();
-            } else if (x >= 300 && x <= 600 &&
-                y >= 375 && y <= 425
-            ) {
+            } else if (x >= 300 && x <= 600 && y >= 375 && y <= 425) {
                 mostrarInicio();
             }
         };
