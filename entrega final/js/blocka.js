@@ -989,7 +989,7 @@ function iniciarBlocka(imagenesCargadas) {
         temporizador = null;
 
         dibujarFondo();
-        dibujarTarjeta(150, 10, 600, 345, true);
+        dibujarTarjeta(150, 10, 600, 420, true);
 
         ctx.textAlign = "center";
         ctx.fillStyle = "#FF7777";
@@ -1011,9 +1011,9 @@ function iniciarBlocka(imagenesCargadas) {
         canvas.onclick = event => {
             const { x, y } = obtenerCoordenadas(event);
 
-            if (x >= 300 && x <= 600 && y >= 305 && y <= 360) {
+            if (x >= 300 && x <= 600 && y >= 290 && y <= 345) {
                 mostrarSeleccionNivel();
-            } else if (x >= 300 && x <= 600 && y >= 375 && y <= 425) {
+            } else if (x >= 300 && x <= 600 && y >= 362 && y <= 412) {
                 mostrarInicio();
             }
         };
