@@ -989,7 +989,7 @@ function iniciarBlocka(imagenesCargadas) {
         temporizador = null;
 
         dibujarFondo();
-        dibujarTarjeta(150, 10, 600, 420, true);
+        dibujarTarjeta(180, 65, 540, 375, true);
 
         ctx.textAlign = "center";
         ctx.fillStyle = "#FF7777";
