@@ -7,9 +7,9 @@ class pegController {
 		this.selectedSpriteIndex = 0;
 		this.spriteImg = this.sprites[this.selectedSpriteIndex];
 
-        this.cellSize = 0;
-        this.offsetX = 0;
-        this.offsetY = 0;
+        this.cellSize = 0; //tamaño casilla
+        this.offsetX = 0; //x del tablero
+        this.offsetY = 0; //y del tablero
 
         this.pegs = [];
         this.currentValidMoves = [];

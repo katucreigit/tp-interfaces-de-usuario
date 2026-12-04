@@ -989,24 +989,24 @@ function iniciarBlocka(imagenesCargadas) {
         temporizador = null;
 
         dibujarFondo();
-        dibujarTarjeta(150, 105, 600, 310, true);
+        dibujarTarjeta(150, 10, 600, 345, true);
 
         ctx.textAlign = "center";
         ctx.fillStyle = "#FF7777";
         ctx.font = "bold 34px Orbitron";
-        ctx.fillText("¡TIEMPO AGOTADO!", canvas.width / 2, 175);
+        ctx.fillText("¡TIEMPO AGOTADO!", canvas.width / 2, 168);
 
         ctx.fillStyle = "#E6F3E9";
         ctx.font = "20px 'Asap Condensed'";
-        ctx.fillText("No lograste reconstruir la imagen a tiempo", canvas.width / 2, 220);
+        ctx.fillText("No lograste reconstruir la imagen a tiempo", canvas.width / 2, 212);
 
         ctx.fillStyle = "#A9BDAE";
         ctx.font = "18px Orbitron";
-        ctx.fillText("NIVEL " + nivel, canvas.width / 2, 265);
+        ctx.fillText("NIVEL " + nivel, canvas.width / 2, 255);
 
-        dibujarBoton("VOLVER A NIVELES",300,305,300,55,true,16,"\uf060");
+        dibujarBoton("VOLVER A NIVELES",300,290,300,55,true,16,"\uf060");
 
-        dibujarBoton("VOLVER AL INICIO",300,375,300,50,false,15,"\uf015");
+        dibujarBoton("VOLVER AL INICIO",300,362,300,50,false,15,"\uf015");
 
         canvas.onclick = event => {
             const { x, y } = obtenerCoordenadas(event);

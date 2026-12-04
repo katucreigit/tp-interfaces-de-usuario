@@ -270,8 +270,8 @@ class runnerModel {
     crearItemAleatorio() {
         const r = Math.random();
         let tipo = 'moneda';
-        if (r >= 0.55 && r < 0.75) tipo = 'mosca';
-        else if (r >= 0.75) tipo = 'hechizo';
+        if (r >= 0.6 && r < 0.85) tipo = 'mosca';
+        else if (r >= 0.85) tipo = 'hechizo';
         
         const datos = CONFIG_ITEMS[tipo];
 
