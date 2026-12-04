@@ -989,16 +989,16 @@ function iniciarBlocka(imagenesCargadas) {
         temporizador = null;
 
         dibujarFondo();
-        dibujarTarjeta(180, 65, 540, 375, true);
+        dibujarTarjeta(150, 85, 600, 355, true);
 
         ctx.textAlign = "center";
         ctx.fillStyle = "#FF7777";
         ctx.font = "bold 34px Orbitron";
-        ctx.fillText("¡TIEMPO AGOTADO!", canvas.width / 2, 168);
+        ctx.fillText("¡TIEMPO AGOTADO!", canvas.width / 2, 145);
 
         ctx.fillStyle = "#E6F3E9";
         ctx.font = "20px 'Asap Condensed'";
-        ctx.fillText("No lograste reconstruir la imagen a tiempo", canvas.width / 2, 212);
+        ctx.fillText("No lograste reconstruir la imagen a tiempo", canvas.width / 2, 185);
 
         ctx.fillStyle = "#A9BDAE";
         ctx.font = "18px Orbitron";
